@@ -173,4 +173,36 @@ test.describe("MEX Automation Marketing Website — Smoke, Content & A11y Audit"
     const gaScriptCount = await page.locator("#ga4-gtag-script").count();
     expect(gaScriptCount).toBe(0);
   });
+
+  test("Theme toggle animates cleanly between dark and light modes", async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on("pageerror", (err) => pageErrors.push(err.message));
+
+    await page.goto("/");
+
+    const html = page.locator("html");
+    await expect(html).toHaveClass(/\bdark\b/);
+
+    const toggle = page.getByRole("button", { name: /Switch to light mode/i }).first();
+    await expect(toggle).toBeVisible();
+    await toggle.click();
+
+    await expect(html).toHaveClass(/\blight\b/);
+    await expect(html).not.toHaveClass(/\bdark\b/);
+    await expect(
+      page.getByRole("button", { name: /Switch to dark mode/i }).first()
+    ).toBeVisible();
+    await expect(html).not.toHaveAttribute("data-theme-transition");
+    await expect(page.locator("#mex-theme-wave")).toHaveCount(0);
+
+    await page.getByRole("button", { name: /Switch to dark mode/i }).first().click();
+
+    await expect(html).toHaveClass(/\bdark\b/);
+    await expect(html).not.toHaveClass(/\blight\b/);
+    await expect(html).not.toHaveAttribute("data-theme-transition");
+    await expect(page.locator("#mex-theme-wave")).toHaveCount(0);
+    expect(pageErrors).toEqual([]);
+  });
 });

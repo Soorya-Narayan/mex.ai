@@ -116,7 +116,6 @@ export default async function RootLayout({
           attribute="class"
           defaultTheme="dark"
           enableSystem={false}
-          disableTransitionOnChange
           nonce={nonce}
         >
           <IntroSplash />
