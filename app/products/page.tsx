@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { getProductGroups, type ProductCategory } from "@/lib/content";
 import { ProductCardPreview } from "@/components/products/ProductCardPreview";
+import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
 import { JsonLd, getBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import {
   ArrowRight,
@@ -28,6 +29,12 @@ const GROUP_ICON_MAP: Record<
   "Vision AI": Eye,
   "Monitoring & Data": Activity,
   Simulation: Cpu,
+};
+
+const GROUP_TONE_MAP: Record<ProductCategory, MexColorTone> = {
+  "Vision AI": "magenta",
+  "Monitoring & Data": "blue",
+  Simulation: "cyan",
 };
 
 export default function ProductsPage() {
@@ -60,14 +67,16 @@ export default function ProductsPage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-4">
               Products &amp; Solutions
             </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-5">
               Purpose-Built for{" "}
               <span className="text-brand-gradient">Indian Industry</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Vision AI counting systems, temperature and PLC data logging,
-              real-time energy dashboards, and virtual commissioning software —
-              engineered for dairy, food processing, and industrial plants.
+              <MexHighlight tone="magenta">Vision AI</MexHighlight> counting,{" "}
+              <MexHighlight tone="violet">24/7 temperature</MexHighlight> &amp;{" "}
+              <MexHighlight tone="blue">PLC logging</MexHighlight>,{" "}
+              <MexHighlight tone="cyan">energy dashboards</MexHighlight>, and{" "}
+              <MexHighlight tone="cyan">virtual commissioning</MexHighlight>.
             </p>
           </div>
         </div>
@@ -78,15 +87,22 @@ export default function ProductsPage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
           {groups.map((group) => {
             const GroupIcon = GROUP_ICON_MAP[group.category] ?? Cpu;
+            const groupTone = GROUP_TONE_MAP[group.category] ?? "cyan";
             return (
               <div key={group.category} className="space-y-6">
-                <div className="flex items-center gap-3 border-b border-border/60 pb-4">
-                  <div className="w-9 h-9 rounded-lg border border-brand-cyan/30 bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
-                    <GroupIcon className="w-4 h-4" />
+                <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg border border-brand-cyan/30 bg-brand-cyan/10 flex items-center justify-center text-brand-cyan">
+                      <GroupIcon className="w-4 h-4" />
+                    </div>
+                    <h2 className="text-2xl font-bold text-foreground">
+                      {group.category}
+                    </h2>
                   </div>
-                  <h2 className="text-2xl font-bold text-foreground">
-                    {group.category}
-                  </h2>
+                  <MexHighlight tone={groupTone} pill>
+                    {group.products.length}{" "}
+                    {group.products.length === 1 ? "Product" : "Products"}
+                  </MexHighlight>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

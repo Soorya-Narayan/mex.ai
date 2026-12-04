@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Cpu, Zap, Activity } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { MexHighlight } from "@/components/brand/MexHighlight";
 
 export function Hero() {
   return (
@@ -45,9 +46,49 @@ export function Hero() {
           </h1>
 
           {/* Subtext */}
-          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-10 font-normal">
-            MEX Automation builds edge-deployed vision AI counting systems, wireless temperature and PLC data loggers, industrial energy dashboards, and virtual commissioning tools for Indian dairy, food processing, and energy plants.
+          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-7 font-normal">
+            <MexHighlight tone="magenta">Vision AI</MexHighlight> counting,{" "}
+            <MexHighlight tone="violet">24/7 temperature</MexHighlight> &amp;{" "}
+            <MexHighlight tone="blue">PLC logging</MexHighlight>,{" "}
+            <MexHighlight tone="cyan">energy dashboards</MexHighlight>, and{" "}
+            <MexHighlight tone="blue">virtual commissioning</MexHighlight> — running on the edge for Indian plants.
           </p>
+
+          {/* At-a-glance capability pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+            <Link
+              href="/products/crate-pouch-counting"
+              className="hover:scale-[1.03] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-full"
+            >
+              <MexHighlight tone="magenta" pill>
+                98%+ Vision Counting
+              </MexHighlight>
+            </Link>
+            <Link
+              href="/products/heatwatch"
+              className="hover:scale-[1.03] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-full"
+            >
+              <MexHighlight tone="violet" pill>
+                24/7 Thermal Alarms
+              </MexHighlight>
+            </Link>
+            <Link
+              href="/products/data-logger"
+              className="hover:scale-[1.03] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-full"
+            >
+              <MexHighlight tone="blue" pill>
+                1s PLC &amp; Energy Data
+              </MexHighlight>
+            </Link>
+            <Link
+              href="/products/twinforge-studio"
+              className="hover:scale-[1.03] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-full"
+            >
+              <MexHighlight tone="cyan" pill>
+                Virtual FAT Simulation
+              </MexHighlight>
+            </Link>
+          </div>
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">

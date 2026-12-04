@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllInsights, readingTime } from "@/lib/content";
+import { MexHighlight } from "@/components/brand/MexHighlight";
 import { ChevronRight, ArrowRight, Clock, Calendar, User } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Insights & Engineering Blog",
   description:
-    "Technical articles on physics-informed AI, industrial thermal monitoring, machine vision, and ISO 50001 energy management from MEX Automation.",
+    "Technical field notes on conveyor vision counting, 24/7 RTD temperature monitoring, PLC data logging, energy dashboards, and virtual commissioning from MEX Automation.",
   alternates: {
     canonical: "/insights",
   },
@@ -40,9 +41,11 @@ export default function InsightsPage() {
               <span className="text-brand-gradient">Industrial AI</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Deep dives into vision counting, round-the-clock temperature
-              monitoring, PLC data logging, and virtual commissioning for
-              Indian dairy and food processing plants.
+              Short technical notes on{" "}
+              <MexHighlight tone="magenta">vision counting</MexHighlight>,{" "}
+              <MexHighlight tone="violet">temperature alarms</MexHighlight>,{" "}
+              <MexHighlight tone="blue">PLC logging</MexHighlight>, and{" "}
+              <MexHighlight tone="cyan">virtual commissioning</MexHighlight>.
             </p>
           </div>
         </div>
@@ -122,10 +125,11 @@ export default function InsightsPage() {
                 Engineering Articles Coming Soon
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                Our engineering team is preparing practical field notes and technical
-                deep dives on conveyor vision counting, continuous temperature
-                monitoring, PLC data logging, and virtual commissioning for dairy and
-                food processing operations.
+                Field notes on{" "}
+                <MexHighlight tone="magenta">conveyor vision AI</MexHighlight>,{" "}
+                <MexHighlight tone="violet">RTD monitoring</MexHighlight>,{" "}
+                <MexHighlight tone="blue">PLC data logging</MexHighlight>, and{" "}
+                <MexHighlight tone="cyan">virtual FAT</MexHighlight> for dairy and food plants are on the way.
               </p>
               <Link
                 href="/contact"

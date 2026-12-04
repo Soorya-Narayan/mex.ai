@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { MexHighlight } from "@/components/brand/MexHighlight";
 import { getAllProducts } from "@/lib/content";
+import { SITE_CONFIG } from "@/lib/site-config";
 import {
   ChevronRight,
   MapPin,
@@ -30,15 +32,19 @@ export default async function ContactPage({
   const resolvedParams = await searchParams;
   const defaultInterest = resolvedParams.interest || "request-demo";
   const products = getAllProducts();
-  const productTitles = products.map((p) => p.frontmatter.title).join(", ");
   const interestOptions = [
     ...products.map((p) => ({
       value: p.slug,
       label: p.frontmatter.title,
     })),
     { value: "request-demo", label: "Request a Demo" },
+    { value: "catalog", label: "Request Spec Sheets" },
     { value: "general-inquiry", label: "General Inquiry" },
   ];
+
+  const { address, phone, whatsappNumber, mapEmbedUrl, salesEmail, linkedinUrl, githubUrl } =
+    SITE_CONFIG.contact;
+  const whatsappDigits = whatsappNumber ? whatsappNumber.replace(/\D/g, "") : null;
 
   return (
     <main className="min-h-screen">
@@ -65,8 +71,8 @@ export default async function ContactPage({
               <span className="text-brand-gradient">Application Engineer</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Request a live demonstration of {productTitles} — or schedule an
-              on-site scoping assessment.
+              Book a <MexHighlight tone="cyan">live demo</MexHighlight> or{" "}
+              <MexHighlight tone="magenta">plant scoping walk</MexHighlight> — our engineers reply within one business day.
             </p>
           </div>
         </div>
@@ -99,39 +105,42 @@ export default async function ContactPage({
                 </h2>
 
                 <div className="space-y-4 text-sm">
-                  <div className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-brand-cyan flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-foreground">
-                        Registered Office & Engineering Lab
-                      </p>
-                      <p className="text-muted-foreground mt-0.5">
-                        {/* TODO: Replace [ADDRESS] with official MEX Automation address */}
-                        [ADDRESS]
-                      </p>
+                  {address && (
+                    <div className="flex items-start gap-3.5">
+                      <MapPin className="w-5 h-5 text-brand-cyan flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-foreground">
+                          Registered Office &amp; Engineering Lab
+                        </p>
+                        <p className="text-muted-foreground mt-0.5">{address}</p>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-brand-magenta flex-shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-foreground">Phone</p>
-                      <p className="text-muted-foreground mt-0.5">
-                        {/* TODO: Replace [PHONE] with official MEX phone number */}
-                        [PHONE]
-                      </p>
+                  {phone && (
+                    <div className="flex items-start gap-3.5">
+                      <Phone className="w-5 h-5 text-brand-magenta flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-foreground">Phone</p>
+                        <a
+                          href={`tel:${phone.replace(/\s+/g, "")}`}
+                          className="text-muted-foreground hover:text-brand-cyan transition-colors mt-0.5 inline-block"
+                        >
+                          {phone}
+                        </a>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="flex items-start gap-3.5">
                     <Mail className="w-5 h-5 text-brand-cyan flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-foreground">Email</p>
                       <a
-                        href="mailto:sales@mexautomation.in"
+                        href={`mailto:${salesEmail}`}
                         className="text-muted-foreground hover:text-brand-cyan transition-colors mt-0.5 inline-block"
                       >
-                        sales@mexautomation.in
+                        {salesEmail}
                       </a>
                     </div>
                   </div>
@@ -156,7 +165,7 @@ export default async function ContactPage({
                   </p>
                   <div className="flex flex-wrap items-center gap-3">
                     <a
-                      href="https://www.linkedin.com/company/mexai"
+                      href={linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border border-border bg-background/80 hover:border-brand-cyan hover:text-brand-cyan px-4 py-2.5 text-xs font-semibold text-foreground transition-colors"
@@ -165,7 +174,7 @@ export default async function ContactPage({
                       LinkedIn
                     </a>
                     <a
-                      href="https://github.com/MEX-AI-Kochi"
+                      href={githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border border-border bg-background/80 hover:border-brand-cyan hover:text-brand-cyan px-4 py-2.5 text-xs font-semibold text-foreground transition-colors"
@@ -176,43 +185,46 @@ export default async function ContactPage({
                   </div>
                 </div>
 
-                {/* WhatsApp click-to-chat button */}
-                <div className="pt-4 border-t border-border/40">
-                  <p className="text-xs text-muted-foreground mb-3">
-                    Prefer instant messaging with our sales engineers?{" "}
-                    <span className="font-mono">[WHATSAPP NUMBER]</span>
-                  </p>
-                  <a
-                    href="https://wa.me/910000000000?text=Hello%20MEX%20Automation%2C%20I%20would%20like%20to%20inquire%20about%20your%20industrial%20AI%20products."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 px-5 py-3 text-sm font-bold text-emerald-400 transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Chat on WhatsApp ([WHATSAPP NUMBER])
-                  </a>
-                </div>
+                {/* WhatsApp click-to-chat button (shown once SITE_CONFIG.contact.whatsappNumber is set) */}
+                {whatsappNumber && whatsappDigits && (
+                  <div className="pt-4 border-t border-border/40">
+                    <p className="text-xs text-muted-foreground mb-3">
+                      Prefer instant messaging with our sales engineers?{" "}
+                      <span className="font-mono">{whatsappNumber}</span>
+                    </p>
+                    <a
+                      href={`https://wa.me/${whatsappDigits}?text=Hello%20MEX%20Automation%2C%20I%20would%20like%20to%20inquire%20about%20your%20industrial%20AI%20products.`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 px-5 py-3 text-sm font-bold text-emerald-400 transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Chat on WhatsApp ({whatsappNumber})
+                    </a>
+                  </div>
+                )}
               </div>
 
-              {/* Embedded Map (free Google Maps embed iframe; no API key) */}
-              <div className="rounded-2xl border border-border/60 bg-card/40 overflow-hidden">
-                <div className="px-5 py-3 border-b border-border/40 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-foreground">
-                    Location Map
-                  </span>
-                  {/* TODO: Update map embed coordinates with exact office pin */}
+              {/* Embedded Map (shown once SITE_CONFIG.contact.mapEmbedUrl is configured) */}
+              {mapEmbedUrl && (
+                <div className="rounded-2xl border border-border/60 bg-card/40 overflow-hidden">
+                  <div className="px-5 py-3 border-b border-border/40 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-foreground">
+                      Location Map
+                    </span>
+                  </div>
+                  <iframe
+                    src={mapEmbedUrl}
+                    width="100%"
+                    height="300"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="MEX Automation office location map"
+                  />
                 </div>
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.2613173278896!2d73.8567437!3d18.5204303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c07f4b3e9b39%3A0x6b8a90000!2sPune%2C+Maharashtra!5e0!3m2!1sen!2sin!4v1699999999999"
-                  width="100%"
-                  height="300"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="MEX Automation office location map"
-                />
-              </div>
+              )}
             </div>
           </div>
         </div>

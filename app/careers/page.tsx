@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllCareers } from "@/lib/content";
 import { CareersForm } from "@/components/careers/CareersForm";
+import { MexHighlight } from "@/components/brand/MexHighlight";
 import {
   ChevronRight,
   MapPin,
@@ -48,9 +49,9 @@ export default function CareersPage() {
               <span className="text-brand-gradient">Real Factories</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              We look for engineers who love bridging software and the physical
-              world — from embedded edge inference and PLC protocols to
-              physics-informed machine learning.
+              Build <MexHighlight tone="magenta">edge vision AI</MexHighlight>,{" "}
+              <MexHighlight tone="blue">PLC telemetry</MexHighlight>, and{" "}
+              <MexHighlight tone="cyan">process simulation</MexHighlight> deployed on live Indian factory floors.
             </p>
           </div>
         </div>
@@ -170,10 +171,10 @@ export default function CareersPage() {
               Don&apos;t see an exact fit? Send your profile below or email your
               CV directly to{" "}
               <a
-                href="mailto:sales@mexautomation.in"
+                href="mailto:careers@mexautomation.in"
                 className="font-mono text-brand-cyan hover:underline"
               >
-                sales@mexautomation.in
+                careers@mexautomation.in
               </a>
               .
             </p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, ArrowRight, Cpu, ShieldCheck, Users, Wrench } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -12,30 +13,51 @@ export const metadata: Metadata = {
   },
 };
 
-const values = [
+const values: {
+  icon: typeof Cpu;
+  tone: MexColorTone;
+  title: string;
+  description: React.ReactNode;
+}[] = [
   {
     icon: Cpu,
-    title: "Physics-First Innovation",
-    description:
-      "We combine first-principles industrial engineering with edge-deployed AI so our models remain trustworthy in safety-critical environments.",
+    tone: "magenta",
+    title: "Edge-First Engineering",
+    description: (
+      <>
+        <MexHighlight tone="magenta">On-site AI &amp; physics models</MexHighlight> that run deterministically without cloud lag.
+      </>
+    ),
   },
   {
     icon: ShieldCheck,
+    tone: "violet",
     title: "Shop-Floor Reliability",
-    description:
-      "Every enclosure, sensor interface, and inference pipeline is built for high ambient heat, dust, electrical noise, and offline operation.",
+    description: (
+      <>
+        <MexHighlight tone="violet">Auto-start kiosks</MexHighlight>, flash-safe local storage, and self-healing services built for continuous lines.
+      </>
+    ),
   },
   {
     icon: Users,
-    title: "Operator-Centric Design",
-    description:
-      "Technology only creates value when operators use it. Our interfaces are built for clarity on the control-room floor, not just the boardroom.",
+    tone: "blue",
+    title: "Operator-First Clarity",
+    description: (
+      <>
+        Clean dashboards built for <MexHighlight tone="blue">control-room speed</MexHighlight> and one-click audit exports.
+      </>
+    ),
   },
   {
     icon: Wrench,
-    title: "Engineered for India",
-    description:
-      "From brown-field PLC integration to rapid local commissioning, we design around the real-world constraints and economics of Indian factories.",
+    tone: "cyan",
+    title: "Built for Indian Plants",
+    description: (
+      <>
+        <MexHighlight tone="cyan">Zero rip-and-replace</MexHighlight> integration with existing conveyors, sensors, and PLCs.
+      </>
+    ),
   },
 ];
 
@@ -84,10 +106,10 @@ export default function AboutPage() {
               <span className="text-brand-gradient">Industrial Future</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              MEX Automation builds vision AI counting systems, wireless
-              temperature and PLC data loggers, energy and production
-              dashboards, and virtual commissioning software for Indian dairy,
-              food processing, and industrial facilities.
+              Practical <MexHighlight tone="magenta">vision AI</MexHighlight>,{" "}
+              <MexHighlight tone="violet">24/7 temperature</MexHighlight> &amp;{" "}
+              <MexHighlight tone="blue">PLC logging</MexHighlight>,{" "}
+              <MexHighlight tone="cyan">energy dashboards</MexHighlight>, and virtual commissioning — built for Indian dairy, food, and energy plants.
             </p>
           </div>
         </div>
@@ -97,27 +119,15 @@ export default function AboutPage() {
       <section className="py-20 border-b border-border/40">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-5">
-              <h2 className="text-3xl font-bold text-foreground">Our Story</h2>
+            <div className="lg:col-span-7 space-y-4">
+              <h2 className="text-3xl font-bold text-foreground">Why We Exist</h2>
               <p className="text-base text-muted-foreground leading-relaxed">
                 {/* TODO: Replace with verified founding story from MEX leadership */}
-                Indian manufacturing is entering a decisive decade. While global
-                Industry 4.0 software often assumes pristine greenfield plants
-                and cloud-first connectivity, real factories operate a mix of
-                legacy controllers, harsh environments, and strict uptime
-                demands.
+                Real factories run legacy PLCs, harsh floors, and tight margins — not pristine cloud demos.
               </p>
               <p className="text-base text-muted-foreground leading-relaxed">
-                MEX Automation was founded to close the gap between cutting-edge
-                industrial AI and practical shop-floor engineering — combining
-                edge-deployed hardware with physics-informed models that work
-                reliably from day one.
-              </p>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                Today, our six-product platform helps process and discrete
-                manufacturers detect thermal anomalies early, eliminate quality
-                escape, optimize specific energy consumption, and unify plant
-                telemetry.
+                MEX bridges <MexHighlight tone="magenta">edge AI</MexHighlight> and{" "}
+                <MexHighlight tone="cyan">shop-floor engineering</MexHighlight>: six focused products that count every pack, guard critical temperatures, log every PLC second, and test skids virtually before commissioning.
               </p>
             </div>
 
@@ -127,8 +137,7 @@ export default function AboutPage() {
                   Our Mission
                 </p>
                 <blockquote className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                  &ldquo;To make deterministic, physics-informed industrial
-                  intelligence accessible to every manufacturer in India.&rdquo;
+                  &ldquo;Make <MexHighlight tone="cyan">deterministic industrial AI</MexHighlight> practical for every plant in India.&rdquo;
                 </blockquote>
                 {/* TODO: Confirm official mission statement with MEX leadership */}
               </div>
@@ -142,11 +151,10 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-3">
-              Engineering Values
+              How We Engineer
             </h2>
             <p className="text-muted-foreground">
-              The principles that guide how we design hardware, train models,
-              and commission systems on our customers&apos; floors.
+              Four rules behind every product we ship.
             </p>
           </div>
 

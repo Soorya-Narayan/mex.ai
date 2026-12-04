@@ -9,6 +9,7 @@ import {
   Cpu,
 } from "lucide-react";
 import { getAllProducts, resolveProductCategory } from "@/lib/content";
+import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
@@ -48,38 +49,61 @@ export default function IndustriesPage() {
     return cat === "Simulation" || cat === "Vision AI";
   });
 
-  const industries = [
+  const industries: {
+    id: string;
+    badge: string;
+    tone: MexColorTone;
+    icon: typeof Utensils;
+    title: string;
+    keyBenefit: string;
+    description: React.ReactNode;
+    products: typeof allProducts;
+  }[] = [
     {
       id: "dairy-food",
       badge: "Primary Sector",
+      tone: "magenta",
       icon: Utensils,
       title: "Dairy & Food Processing",
-      keyBenefit:
-        "Vision pouch and bottle counting on packing conveyors, pasteuriser and cold-room temperature monitoring, PLC data logging, and virtual skid commissioning.",
-      description:
-        "Dairy and food processing plants run continuous pasteurisation, chilling, cold storage, and high-speed pouch and bottle packing lines. MEX systems count milk pouches in crates and bottles on conveyors in real time, monitor RTD temperature channels with local alarms and audit-ready exports, log PLC process tags second by second, and simulate pasteuriser and batch mixing skids for virtual commissioning.",
+      keyBenefit: "Packing Line Vision AI + 24/7 Cold-Chain & PLC Telemetry",
+      description: (
+        <>
+          Count <MexHighlight tone="magenta">pouches and bottles</MexHighlight> on high-speed conveyors, monitor{" "}
+          <MexHighlight tone="violet">RTD pasteuriser &amp; cold-room temperatures</MexHighlight> with local alarms, log{" "}
+          <MexHighlight tone="blue">PLC tags every second</MexHighlight>, and simulate skids before install.
+        </>
+      ),
       products: dairyProducts.length > 0 ? dairyProducts : allProducts,
     },
     {
       id: "energy",
       badge: "Primary Sector",
+      tone: "blue",
       icon: Zap,
       title: "Energy & Solar Monitoring",
-      keyBenefit:
-        "Real-time visibility across solar generation, grid supply, battery storage, and plant loads.",
-      description:
-        "Facilities running solar, hybrid, and grid power systems need a clear view of power flow, inverter MPPT status, battery state of charge, grid frequency, and load consumption. MEX builds real-time dashboards and data logging pipelines that connect to existing gateways, historians, or REST APIs and export PDF, Excel, and CSV reports in one click.",
+      keyBenefit: "Real-Time Solar, Grid, Battery & Plant Load Visibility",
+      description: (
+        <>
+          Track <MexHighlight tone="blue">solar generation, inverter MPPT, grid quality</MexHighlight>, battery SoC, and plant loads on one screen — connected via{" "}
+          <MexHighlight tone="cyan">REST API</MexHighlight> with one-click PDF, Excel, and CSV reports.
+        </>
+      ),
       products: energyProducts.length > 0 ? energyProducts : allProducts,
     },
     {
       id: "capabilities",
       badge: "Capabilities",
+      tone: "cyan",
       icon: Cpu,
-      title: "Process OEMs, Skids & Packaging Lines (Capabilities)",
-      keyBenefit:
-        "Adaptable computer vision, PLC data acquisition, and OPC UA virtual commissioning for broader industrial lines.",
-      description:
-        "Beyond dairy and energy, our core engineering capabilities apply to process equipment OEMs, system integrators, and packaging lines: custom-trained YOLO detection and segmentation models for container counting, modular PLC tag logging with automatic shift reports, and deterministic hardware-in-the-loop simulation for Factory Acceptance Testing (FAT) over OPC UA.",
+      title: "Process OEMs, Skids & Packaging Lines",
+      keyBenefit: "Custom Vision AI, PLC Logging & OPC UA Virtual Commissioning",
+      description: (
+        <>
+          Custom-trained <MexHighlight tone="magenta">YOLO container counting</MexHighlight>, modular{" "}
+          <MexHighlight tone="blue">PLC shift logging</MexHighlight>, and deterministic{" "}
+          <MexHighlight tone="cyan">100 ms OPC UA simulation</MexHighlight> for automated Factory Acceptance Testing (FAT).
+        </>
+      ),
       products:
         simulationAndVisionProducts.length > 0
           ? simulationAndVisionProducts
@@ -117,9 +141,9 @@ export default function IndustriesPage() {
               </span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Our deployed work focuses on dairy and food processing plants and
-              real-time energy monitoring, backed by adaptable vision AI, edge
-              data logging, and virtual commissioning capabilities.
+              Deployed across <MexHighlight tone="magenta">dairy &amp; food plants</MexHighlight> and{" "}
+              <MexHighlight tone="blue">energy systems</MexHighlight> — backed by edge{" "}
+              <MexHighlight tone="cyan">vision AI, telemetry, and simulation</MexHighlight>.
             </p>
           </div>
         </div>
@@ -145,12 +169,12 @@ export default function IndustriesPage() {
                       <h2 className="text-2xl font-bold text-foreground">
                         {industry.title}
                       </h2>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-border/80 bg-background/80 text-muted-foreground">
+                      <MexHighlight tone={industry.tone} pill className="text-[11px] uppercase tracking-wider">
                         {industry.badge}
-                      </span>
+                      </MexHighlight>
                     </div>
-                    <p className="text-sm font-semibold text-brand-cyan mb-4">
-                      {industry.keyBenefit}
+                    <p className="text-sm font-semibold mb-3">
+                      <MexHighlight tone={industry.tone}>{industry.keyBenefit}</MexHighlight>
                     </p>
                     <p className="text-base text-muted-foreground leading-relaxed">
                       {industry.description}

@@ -1,14 +1,12 @@
 ---
 title: "Bottle Detection & Counting"
 slug: "bottle-counting"
-tagline: "Real-time AI counting of bottles on the production conveyor"
-overview: "Bottle Detection & Counting watches your conveyor through a camera and detects and counts every bottle in real time. The model is trained on images captured at the customer's own plant, so it's tuned to the real line, lighting and bottle type rather than generic sample images."
+tagline: "Real-time AI bottle counting trained on your own line."
+overview: "Watches your conveyor camera and counts every bottle in real time using a lightweight YOLOv8 ONNX model trained on images from your own plant — tuned to your exact lighting and bottle type."
 features:
-  - "Real-time bottle detection and counting on a live camera feed"
-  - "On-screen count overlay and live count trend graph"
-  - "Model trained on images captured on-site at the customer's plant"
-  - "Lightweight model that runs on standard edge hardware"
-  - "Exported in the portable ONNX format, so it runs on a wide range of hardware"
+  - "98.4% mAP@50 live bottle counting with on-screen overlay & trend graph"
+  - "Trained on images from your own plant line — never a generic model"
+  - "Lightweight 11.8 MB ONNX edge model (35.9 ms inference)"
 useCases:
   - "Counting bottled milk output on the filling or packing line"
   - "Production reconciliation against dispatch"

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Linkedin, Calendar, Clock } from "lucide-react";
 import { getAllInsights, readingTime } from "@/lib/content";
+import { MexHighlight } from "@/components/brand/MexHighlight";
 
 export function InsightsTeaser() {
   const posts = getAllInsights();
@@ -84,13 +85,14 @@ export function InsightsTeaser() {
           <div className="rounded-2xl border border-border/60 bg-card/30 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <h3 className="text-lg font-bold text-foreground mb-1">
-                Technical Field Notes &amp; Architecture Updates
+                Engineering Field Notes
               </h3>
               <p className="text-sm text-muted-foreground max-w-2xl">
-                Our engineering team publishes technical deep dives on
-                physics-informed neural networks, edge thermal monitoring, and
-                ISO 50001 energy management. Follow MEX Automation on LinkedIn
-                for the latest updates.
+                Short notes on{" "}
+                <MexHighlight tone="magenta">conveyor vision AI</MexHighlight>,{" "}
+                <MexHighlight tone="violet">24/7 RTD alarms</MexHighlight>,{" "}
+                <MexHighlight tone="blue">1-second PLC logging</MexHighlight>, and{" "}
+                <MexHighlight tone="cyan">virtual commissioning</MexHighlight>.
               </p>
             </div>
             <a

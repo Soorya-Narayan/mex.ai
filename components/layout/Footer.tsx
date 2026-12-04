@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import * as CookieConsent from "vanilla-cookieconsent";
 import { Logo } from "@/components/brand/Logo";
+import { MexHighlight } from "@/components/brand/MexHighlight";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export interface FooterProps {
   products: {
@@ -32,10 +34,10 @@ export function Footer({ products }: FooterProps) {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="lockup" height={38} />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-md pt-2">
-              MEX Automation builds vision AI, continuous temperature
-              monitoring, PLC data logging, real-time energy dashboards, and
-              virtual commissioning software for dairy, food processing, and
-              industrial plants across India.
+              <MexHighlight tone="magenta">Vision AI</MexHighlight>,{" "}
+              <MexHighlight tone="violet">24/7 thermal</MexHighlight> &amp;{" "}
+              <MexHighlight tone="blue">PLC logging</MexHighlight>,{" "}
+              <MexHighlight tone="cyan">energy dashboards</MexHighlight>, and virtual commissioning for Indian plants.
             </p>
             <div className="pt-2 flex items-center gap-4">
               <a
@@ -148,26 +150,52 @@ export function Footer({ products }: FooterProps) {
               Reach Us
             </h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
-                <span>[ADDRESS]</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-brand-cyan shrink-0" />
-                <a
-                  href="tel:+919876543210"
-                  className="hover:text-brand-cyan transition-colors"
-                >
-                  [PHONE]
-                </a>
-              </li>
+              {SITE_CONFIG.contact.address && (
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
+                  <span>{SITE_CONFIG.contact.address}</span>
+                </li>
+              )}
+              {SITE_CONFIG.contact.phone && (
+                <li className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-brand-cyan shrink-0" />
+                  <a
+                    href={`tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}`}
+                    className="hover:text-brand-cyan transition-colors"
+                  >
+                    {SITE_CONFIG.contact.phone}
+                  </a>
+                </li>
+              )}
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-brand-cyan shrink-0" />
                 <a
-                  href="mailto:sales@mexautomation.in"
+                  href={`mailto:${SITE_CONFIG.contact.salesEmail}`}
                   className="hover:text-brand-cyan transition-colors"
                 >
-                  sales@mexautomation.in
+                  {SITE_CONFIG.contact.salesEmail}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Linkedin className="w-4 h-4 text-brand-cyan shrink-0" />
+                <a
+                  href={SITE_CONFIG.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-cyan transition-colors"
+                >
+                  linkedin.com/company/mexai
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Github className="w-4 h-4 text-brand-cyan shrink-0" />
+                <a
+                  href={SITE_CONFIG.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-cyan transition-colors"
+                >
+                  github.com/MEX-AI-Kochi
                 </a>
               </li>
             </ul>

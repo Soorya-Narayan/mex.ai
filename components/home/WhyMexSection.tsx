@@ -1,31 +1,56 @@
 import React from "react";
-import { Shield, Cpu, RefreshCw, Wrench } from "lucide-react";
+import { Shield, Cpu, RefreshCw, FileCheck2 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
 
-const pillars = [
+const pillars: {
+  title: string;
+  tone: MexColorTone;
+  description: React.ReactNode;
+  icon: typeof Cpu;
+}[] = [
   {
-    title: "Edge-Native Determinism",
-    description:
-      "All AI model inference, defect categorization, and emergency PLC trips happen locally on IP67 field controllers. Your production line never halts due to internet lag or cloud outages.",
+    title: "Edge-First Execution",
+    tone: "magenta",
+    description: (
+      <>
+        AI inference and alarms run{" "}
+        <MexHighlight tone="magenta">locally on plant hardware</MexHighlight> — zero cloud lag or outage risk.
+      </>
+    ),
     icon: Cpu,
   },
   {
-    title: "Built for Indian Factory Floors",
-    description:
-      "Engineered to withstand unconditioned ambient temperatures up to 75°C, airborne conductive dust, and high line voltage fluctuations common in domestic manufacturing hubs.",
+    title: "Built for Real Plant Floors",
+    tone: "violet",
+    description: (
+      <>
+        <MexHighlight tone="violet">Auto-start kiosk mode</MexHighlight>, flash-safe local storage, and self-healing services out of the box.
+      </>
+    ),
     icon: Shield,
   },
   {
-    title: "Non-Invasive Retrofitting",
-    description:
-      "Zero rip-and-replace. We integrate with your existing Siemens, Rockwell, Schneider, or Mitsubishi PLCs via native industrial fieldbuses (OPC-UA, Modbus, Profinet).",
+    title: "Zero Rip-and-Replace",
+    tone: "blue",
+    description: (
+      <>
+        Plugs into existing PLCs and sensors over{" "}
+        <MexHighlight tone="blue">Modbus TCP, EtherNet/IP, OPC UA</MexHighlight>, and REST APIs.
+      </>
+    ),
     icon: RefreshCw,
   },
   {
-    title: "Direct Domestic Support",
-    description:
-      "Local field application engineers based across industrial corridors in Maharashtra, Karnataka, Gujarat, and Tamil Nadu for swift on-site commissioning and turnkey SLAs.",
-    icon: Wrench,
+    title: "Audit-Ready in One Click",
+    tone: "cyan",
+    description: (
+      <>
+        Timestamped incident snapshots, shift totals, and instant{" "}
+        <MexHighlight tone="cyan">PDF, Excel &amp; CSV</MexHighlight> exports.
+      </>
+    ),
+    icon: FileCheck2,
   },
 ];
 
@@ -37,25 +62,27 @@ export function WhyMexSection() {
           {/* Left Column: Heading & Value Proposition */}
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-3">
-              Why MEX Automation
+              Why MEX
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-6 leading-[1.15]">
-              Industrial Intelligence Without the Cloud Vulnerability.
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-5 leading-[1.15]">
+              Industrial AI.{" "}
+              <MexHighlight tone="gradient">Zero Cloud Dependency.</MexHighlight>
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed mb-8">
-              Generic IoT platforms fail on the shop floor. MEX combines rugged edge vision systems, multi-protocol PLC and wireless temperature data logging, operational dashboards, and browser-based virtual commissioning into practical industrial automation.
+              Purpose-built for the shop floor —{" "}
+              <MexHighlight tone="magenta">edge vision</MexHighlight>,{" "}
+              <MexHighlight tone="violet">live telemetry</MexHighlight>, and{" "}
+              <MexHighlight tone="cyan">virtual commissioning</MexHighlight> that connect straight to your existing line.
             </p>
 
             {/* Stat callout card — gated behind SITE_CONFIG.showVerifiedCustomerData */}
             {SITE_CONFIG.showVerifiedCustomerData && (
-              <div className="p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md space-y-4">
+              <div className="p-6 rounded-2xl border border-border/80 bg-card/60 backdrop-blur-md space-y-3">
                 <div className="text-3xl font-extrabold text-brand-gradient">
                   1-Second Live Telemetry
                 </div>
                 <p className="text-xs text-muted-foreground leading-normal">
-                  Round-the-clock continuous multi-channel temperature monitoring,
-                  PLC logging, and high-speed conveyor vision inspection across dairy
-                  and food processing lines.
+                  Continuous temperature alarms, PLC logging, and conveyor vision inspection for dairy and food plants.
                 </p>
               </div>
             )}
@@ -76,7 +103,7 @@ export function WhyMexSection() {
                   <h3 className="text-base font-bold text-foreground mb-2">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-muted-foreground leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

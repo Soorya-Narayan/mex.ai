@@ -1,8 +1,19 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Cpu } from "lucide-react";
-import { getAllProducts, resolveProductCategory } from "@/lib/content";
+import {
+  getAllProducts,
+  resolveProductCategory,
+  type ProductCategory,
+} from "@/lib/content";
 import { ProductCardPreview } from "@/components/products/ProductCardPreview";
+import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
+
+const CATEGORY_TONE: Record<ProductCategory, MexColorTone> = {
+  "Vision AI": "magenta",
+  "Monitoring & Data": "blue",
+  Simulation: "cyan",
+};
 
 export function ProductGrid() {
   const products = getAllProducts();
@@ -10,17 +21,19 @@ export function ProductGrid() {
   return (
     <section className="py-20 md:py-28 bg-background relative">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-14">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-3">
             Products
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-6">
-            Practical Automation Built for Real Plant Lines.
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground mb-4">
+            Six Products.{" "}
+            <MexHighlight tone="gradient">One Shop-Floor Stack.</MexHighlight>
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Vision counting on high-speed conveyors, round-the-clock temperature
-            and PLC data logging, real-time energy dashboards, and virtual
-            commissioning before you reach site.
+            <MexHighlight tone="magenta">Edge vision</MexHighlight>,{" "}
+            <MexHighlight tone="violet">thermal alarms</MexHighlight>,{" "}
+            <MexHighlight tone="blue">1-second PLC logging</MexHighlight>, and{" "}
+            <MexHighlight tone="cyan">virtual commissioning</MexHighlight> — pick one or deploy together.
           </p>
         </div>
 
@@ -28,6 +41,7 @@ export function ProductGrid() {
           {products.map((product) => {
             const p = product.frontmatter;
             const category = resolveProductCategory(p);
+            const categoryTone = CATEGORY_TONE[category] ?? "cyan";
 
             return (
               <div
@@ -55,9 +69,9 @@ export function ProductGrid() {
                       <div className="w-10 h-10 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center">
                         <Cpu className="w-4 h-4 text-brand-cyan" />
                       </div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-md">
+                      <MexHighlight tone={categoryTone} pill className="text-[11px] uppercase tracking-wider">
                         {category}
-                      </span>
+                      </MexHighlight>
                     </div>
 
                     <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-brand-cyan transition-colors">

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllCaseStudies } from "@/lib/content";
+import { MexHighlight } from "@/components/brand/MexHighlight";
 import { ChevronRight, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Case Studies",
   description:
-    "Explore how Indian manufacturers use MEX Automation's thermal intelligence, vision systems, and energy management to reduce downtime and costs.",
+    "Explore how Indian dairy, food processing, and energy plants use MEX Automation for vision counting, 24/7 temperature monitoring, PLC data logging, and virtual commissioning.",
   alternates: {
     canonical: "/case-studies",
   },
@@ -43,9 +44,10 @@ export default function CaseStudiesPage() {
               <span className="text-brand-gradient">Shop Floor</span>
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Every MEX deployment is benchmarked against clear operational
-              metrics — energy reduction, defect elimination, and unplanned
-              downtime prevention.
+              Real deployments benchmarked on{" "}
+              <MexHighlight tone="magenta">count accuracy</MexHighlight>,{" "}
+              <MexHighlight tone="violet">thermal compliance</MexHighlight>, and{" "}
+              <MexHighlight tone="cyan">line visibility</MexHighlight>.
             </p>
           </div>
         </div>
@@ -108,11 +110,11 @@ export default function CaseStudiesPage() {
                 Deployment Case Studies Coming Soon
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                We are currently compiling verified production data and client-approved
-                metrics across our dairy and food processing deployments — covering
-                high-speed vision counting, round-the-clock temperature monitoring,
-                PLC data logging, and virtual commissioning. Contact our engineering team
-                to request a private technical briefing or live demonstration.
+                Client-approved reports from our{" "}
+                <MexHighlight tone="magenta">dairy &amp; food</MexHighlight> deployments — covering{" "}
+                <MexHighlight tone="violet">vision counting</MexHighlight>,{" "}
+                <MexHighlight tone="blue">24/7 temperature &amp; PLC logging</MexHighlight>, and{" "}
+                <MexHighlight tone="cyan">virtual commissioning</MexHighlight> — are being finalized. Book a private briefing in the meantime.
               </p>
               <Link
                 href="/contact?interest=request-demo"

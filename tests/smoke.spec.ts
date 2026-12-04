@@ -205,4 +205,15 @@ test.describe("MEX Automation Marketing Website — Smoke, Content & A11y Audit"
     await expect(page.locator("#mex-theme-wave")).toHaveCount(0);
     expect(pageErrors).toEqual([]);
   });
+
+  test("MEX highlights animate into view on scroll down", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+
+    const bottomHighlight = page.locator("[data-highlighted]").last();
+    await expect(bottomHighlight).toHaveAttribute("data-highlighted", "false");
+
+    await bottomHighlight.scrollIntoViewIfNeeded();
+    await expect(bottomHighlight).toHaveAttribute("data-highlighted", "true");
+  });
 });

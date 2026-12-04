@@ -5,6 +5,7 @@ import { getProduct, getAllProducts } from "@/lib/content";
 import { MdxContent } from "@/components/mdx/MdxContent";
 import { BrochureGateModal } from "@/components/products/BrochureGateModal";
 import { ProductCardPreview } from "@/components/products/ProductCardPreview";
+import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
 import {
   ProductGallery,
   type NormalizedGalleryItem,
@@ -49,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
   };
 }
+
+const SPEC_PILL_TONES: MexColorTone[] = ["magenta", "violet", "cyan"];
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
@@ -120,12 +123,26 @@ export default async function ProductPage({ params }: Props) {
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-5">
                 {p.title}
               </h1>
-              <p className="text-xl text-brand-gradient font-semibold mb-6">
+              <p className="text-xl text-brand-gradient font-semibold mb-5">
                 {p.tagline}
               </p>
-              <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-10">
+              <p className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-6">
                 {p.overview}
               </p>
+              {p.specs.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {p.specs.slice(0, 3).map((spec, idx) => (
+                    <MexHighlight
+                      key={spec.label}
+                      tone={SPEC_PILL_TONES[idx % SPEC_PILL_TONES.length]}
+                      pill
+                    >
+                      <span className="opacity-75 font-medium">{spec.label}:</span>{" "}
+                      <span>{spec.value}</span>
+                    </MexHighlight>
+                  ))}
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href={`/contact?interest=${p.slug}`}
