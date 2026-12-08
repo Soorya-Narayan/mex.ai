@@ -75,11 +75,11 @@ export default function InsightsPage() {
                     className="group glow-card rounded-2xl border border-border/60 bg-card/40 p-8 flex flex-col justify-between transition-all hover:-translate-y-1"
                   >
                     <div>
-                      <div className="flex flex-wrap gap-2 mb-4">
+                      <div className="flex flex-wrap gap-3 mb-4">
                         {p.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30"
+                            className="text-xs font-semibold uppercase tracking-wider text-brand-cyan"
                           >
                             {tag}
                           </span>

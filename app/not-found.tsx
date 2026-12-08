@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main className="min-h-[75vh] flex items-center justify-center py-20 px-4">
       <div className="max-w-xl w-full text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-border/80 bg-card/60 text-xs font-mono text-brand-cyan">
+        <div className="text-xs font-mono uppercase tracking-widest text-brand-cyan">
           ERROR 404 &middot; SIGNAL LOST
         </div>
 

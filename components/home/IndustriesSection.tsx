@@ -94,7 +94,7 @@ export function IndustriesSection() {
                     <div className="w-11 h-11 rounded-xl bg-card border border-border flex items-center justify-center group-hover:scale-105 transition-transform">
                       <Icon className="w-5 h-5 text-brand-cyan" />
                     </div>
-                    <MexHighlight tone={ind.tone} pill className="text-[11px] uppercase tracking-wider">
+                    <MexHighlight tone={ind.tone} className="text-[11px] uppercase tracking-widest">
                       {ind.badge}
                     </MexHighlight>
                   </div>

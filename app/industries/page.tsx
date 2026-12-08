@@ -169,7 +169,7 @@ export default function IndustriesPage() {
                       <h2 className="text-2xl font-bold text-foreground">
                         {industry.title}
                       </h2>
-                      <MexHighlight tone={industry.tone} pill className="text-[11px] uppercase tracking-wider">
+                      <MexHighlight tone={industry.tone} className="text-[11px] uppercase tracking-widest">
                         {industry.badge}
                       </MexHighlight>
                     </div>

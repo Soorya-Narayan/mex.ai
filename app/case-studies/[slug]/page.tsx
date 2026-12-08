@@ -80,7 +80,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </nav>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="rounded-full border border-brand-magenta/30 bg-brand-magenta/10 px-3 py-1 text-xs font-semibold text-brand-magenta">
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-magenta">
               {frontmatter.industry}
             </span>
             <span className="text-xs text-muted-foreground">{formattedDate}</span>

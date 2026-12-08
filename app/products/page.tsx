@@ -99,7 +99,7 @@ export default function ProductsPage() {
                       {group.category}
                     </h2>
                   </div>
-                  <MexHighlight tone={groupTone} pill>
+                  <MexHighlight tone={groupTone} className="text-xs uppercase tracking-wider">
                     {group.products.length}{" "}
                     {group.products.length === 1 ? "Product" : "Products"}
                   </MexHighlight>

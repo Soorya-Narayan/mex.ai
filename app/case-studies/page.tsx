@@ -66,7 +66,7 @@ export default function CaseStudiesPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-4">
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-brand-magenta/10 text-brand-magenta border border-brand-magenta/30">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-brand-magenta">
                         {cs.frontmatter.industry}
                       </span>
                       <span className="text-xs font-mono text-muted-foreground">

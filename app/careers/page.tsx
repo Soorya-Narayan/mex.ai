@@ -99,16 +99,16 @@ export default function CareersPage() {
                       </a>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mb-6">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border/60 bg-background">
+                    <div className="flex flex-wrap gap-5 text-xs text-muted-foreground mb-6">
+                      <span className="inline-flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-brand-cyan" />
                         {r.location}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border/60 bg-background">
+                      <span className="inline-flex items-center gap-1.5">
                         <Briefcase className="w-3.5 h-3.5 text-brand-magenta" />
                         {r.type}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border/60 bg-background">
+                      <span className="inline-flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-brand-cyan" />
                         {r.experience}
                       </span>

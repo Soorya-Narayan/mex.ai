@@ -69,7 +69,7 @@ export function ProductGrid() {
                       <div className="w-10 h-10 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center">
                         <Cpu className="w-4 h-4 text-brand-cyan" />
                       </div>
-                      <MexHighlight tone={categoryTone} pill className="text-[11px] uppercase tracking-wider">
+                      <MexHighlight tone={categoryTone} className="text-[11px] uppercase tracking-widest">
                         {category}
                       </MexHighlight>
                     </div>

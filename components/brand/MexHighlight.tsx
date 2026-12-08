@@ -66,12 +66,10 @@ function getSharedObserver(): IntersectionObserver | null {
 
 export function MexHighlight({
   tone = "cyan",
-  pill = false,
   className,
   children,
 }: {
   tone?: MexColorTone;
-  pill?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -107,23 +105,6 @@ export function MexHighlight({
     };
   }, []);
 
-  if (pill) {
-    return (
-      <span
-        ref={ref}
-        data-highlighted={highlighted ? "true" : "false"}
-        className={cn(
-          "mex-pill-reveal",
-          `mex-pill-${tone}`,
-          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-wide",
-          className
-        )}
-      >
-        {children}
-      </span>
-    );
-  }
-
   if (tone === "gradient") {
     return (
       <span
@@ -140,11 +121,9 @@ export function MexHighlight({
     <span
       ref={ref}
       data-highlighted={highlighted ? "true" : "false"}
-      className={cn("mex-hl-inline-wrap", `mex-hl-wrap-${tone}`, className)}
+      className={cn("mex-hl-inline-text", `mex-hl-text-${tone}`, className)}
     >
-      <span className={cn("mex-hl-inline-text", `mex-hl-text-${tone}`)}>
-        {children}
-      </span>
+      {children}
     </span>
   );
 }

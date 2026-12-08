@@ -105,11 +105,11 @@ export default async function InsightPostPage({ params }: Props) {
             <span className="text-foreground line-clamp-1">{p.title}</span>
           </nav>
 
-          <div className="flex flex-wrap gap-2 mb-5">
+          <div className="flex flex-wrap gap-3 mb-5">
             {p.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 rounded-full text-xs font-semibold bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30"
+                className="text-xs font-semibold uppercase tracking-wider text-brand-cyan"
               >
                 {tag}
               </span>

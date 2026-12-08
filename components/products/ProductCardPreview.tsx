@@ -95,7 +95,7 @@ export function ProductCardPreview({
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5">
+          <div className="inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
             <span className="text-[9px] font-mono font-semibold tracking-wider text-emerald-300">
               {meta.badge}
