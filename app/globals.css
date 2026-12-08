@@ -77,6 +77,20 @@
     --mex-hl-cyan: #006B87;
     color-scheme: light;
   }
+
+  /* Dedicated dark obsidian studio stage for standalone product showcases (stays high-contrast in both themes) */
+  .mex-dark-stage {
+    --foreground: 210 40% 98%;
+    --muted-foreground: 215 20% 74%;
+    --brand-cyan-display: #12EEF5;
+    --brand-cyan-rgb: 18 238 245;
+    --mex-hl-magenta: #F455F2;
+    --mex-hl-violet: #BA73FF;
+    --mex-hl-blue: #4BB8FF;
+    --mex-hl-cyan: #12EEF5;
+    background-color: #070913;
+    color: hsl(210 40% 98%);
+  }
 }
 
 @layer base {

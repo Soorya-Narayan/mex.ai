@@ -6,9 +6,9 @@ import { MexHighlight } from "@/components/brand/MexHighlight";
 
 export function Hero() {
   return (
-    <section className="relative overflow-x-clip pt-12 pb-20 md:pt-20 md:pb-32">
+    <section className="relative overflow-x-clip pt-12 pb-12 md:pt-20 md:pb-16">
       {/* Subtle Logo Ribbon Motif in SVG background */}
-      <div className="absolute inset-0 pointer-events-none -z-10 opacity-20 dark:opacity-25 flex items-center justify-center">
+      <div className="absolute inset-0 pointer-events-none -z-10 opacity-15 dark:opacity-20 flex items-center justify-center">
         <svg
           viewBox="0 0 1000 550"
           className="w-full max-w-5xl h-auto animate-ribbon-wave"
@@ -34,16 +34,16 @@ export function Hero() {
         </svg>
       </div>
 
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1] mb-6">
+          <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-bold tracking-[-0.035em] text-foreground leading-[1.05] mb-5">
             Autonomous Precision.{" "}
             <span className="text-brand-gradient">Zero Downtime.</span>
           </h1>
 
           {/* Subtext */}
-          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-10 font-normal">
+          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
             <MexHighlight tone="magenta">Vision AI</MexHighlight> counting,{" "}
             <MexHighlight tone="violet">24/7 temperature</MexHighlight> &amp;{" "}
             <MexHighlight tone="blue">PLC logging</MexHighlight>,{" "}
@@ -52,21 +52,18 @@ export function Hero() {
           </p>
 
           {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
               href="/contact?interest=request-demo"
-              className="w-full sm:w-auto relative group overflow-hidden rounded-xl p-[1px] focus-visible:ring-2 focus-visible:ring-brand-cyan shadow-xl shadow-brand-blue/20"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-base shadow-lg shadow-brand-blue/30 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
             >
-              <span className="absolute inset-0 bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan transition-all duration-300 group-hover:scale-105" />
-              <span className="relative flex items-center justify-center gap-2 px-8 py-4 rounded-[11px] bg-background text-foreground font-bold text-base transition-colors group-hover:bg-background/90">
-                Request a Live Demo
-                <ArrowRight className="w-5 h-5 text-brand-cyan group-hover:translate-x-1 transition-transform" />
-              </span>
+              Request a Live Demo
+              <ArrowRight className="w-4 h-4 text-white/90" />
             </Link>
 
             <Link
-              href="/products"
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-border/80 bg-card/60 backdrop-blur-md hover:bg-muted/80 text-foreground font-semibold text-base transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+              href="#products"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-border/80 bg-card/55 backdrop-blur-md hover:bg-muted/80 text-foreground font-semibold text-base transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
             >
               Explore Products
             </Link>

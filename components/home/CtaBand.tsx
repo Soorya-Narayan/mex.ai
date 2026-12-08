@@ -16,7 +16,7 @@ export function CtaBand() {
               Get Started
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.15]">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-foreground leading-[1.12]">
               See MEX Live on{" "}
               <MexHighlight tone="gradient">Your Plant Line.</MexHighlight>
             </h2>
@@ -27,22 +27,19 @@ export function CtaBand() {
               <MexHighlight tone="magenta">plant scoping walk</MexHighlight> with a MEX engineer.
             </p>
 
-            <div className="pt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="pt-5 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <Link
                 href="/contact?interest=request-demo"
-                className="w-full sm:w-auto relative group overflow-hidden rounded-xl p-[1px] focus-visible:ring-2 focus-visible:ring-brand-cyan shadow-xl shadow-brand-blue/25"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-base shadow-lg shadow-brand-blue/30 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
               >
-                <span className="absolute inset-0 bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan transition-all group-hover:scale-105" />
-                <span className="relative flex items-center justify-center gap-2 px-8 py-4 rounded-[11px] bg-background text-foreground font-bold text-base transition-colors group-hover:bg-background/90">
-                  <PhoneCall className="w-4 h-4 text-brand-cyan" />
-                  Book a Live Demo
-                  <ArrowRight className="w-4 h-4 text-brand-cyan group-hover:translate-x-1 transition-transform" />
-                </span>
+                <PhoneCall className="w-4 h-4 text-white/90" />
+                Book a Live Demo
+                <ArrowRight className="w-4 h-4 text-white/90" />
               </Link>
 
               <Link
                 href="/contact?interest=catalog"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-border/80 bg-background/60 hover:bg-muted text-foreground font-semibold text-base transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-border/80 bg-background/60 hover:bg-muted text-foreground font-semibold text-base transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
               >
                 <FileText className="w-4 h-4 text-muted-foreground" />
                 Request Spec Sheets

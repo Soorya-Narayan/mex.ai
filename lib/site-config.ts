@@ -10,6 +10,8 @@
  */
 export const SITE_CONFIG: {
   showVerifiedCustomerData: boolean;
+  /** Toggle to re-enable the light/dark theme switcher and light mode palette */
+  enableLightMode: boolean;
   contact: {
     salesEmail: string;
     careersEmail: string;
@@ -22,6 +24,7 @@ export const SITE_CONFIG: {
   };
 } = {
   showVerifiedCustomerData: false,
+  enableLightMode: false,
   contact: {
     salesEmail: "sales@mexautomation.in",
     careersEmail: "careers@mexautomation.in",

@@ -9,6 +9,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { IntroSplash } from "@/components/layout/IntroSplash";
 import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 import { getAllProducts, getProductNavGroups } from "@/lib/content";
+import { SITE_CONFIG } from "@/lib/site-config";
 import {
   JsonLd,
   getOrganizationJsonLd,
@@ -75,10 +76,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#05050A" },
-  ],
+  themeColor: SITE_CONFIG.enableLightMode
+    ? [
+        { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+        { media: "(prefers-color-scheme: dark)", color: "#05050A" },
+      ]
+    : "#05050A",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -115,6 +118,7 @@ export default async function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
+          forcedTheme={SITE_CONFIG.enableLightMode ? undefined : "dark"}
           enableSystem={false}
           nonce={nonce}
         >

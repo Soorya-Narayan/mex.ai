@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import type { ProductCategory, ProductNavItem } from "@/lib/content";
 
@@ -295,7 +296,7 @@ export function Header({ productGroups }: HeaderProps) {
 
         {/* Actions (Theme toggle + Request a Demo CTA) */}
         <div className="hidden lg:flex items-center gap-3">
-          <ThemeToggle />
+          {SITE_CONFIG.enableLightMode && <ThemeToggle />}
           <Link
             href="/contact?interest=request-demo"
             className="relative group overflow-hidden rounded-xl p-[1px] focus-visible:ring-2 focus-visible:ring-brand-cyan"
@@ -310,7 +311,7 @@ export function Header({ productGroups }: HeaderProps) {
 
         {/* Mobile menu trigger */}
         <div className="flex lg:hidden items-center gap-2">
-          <ThemeToggle />
+          {SITE_CONFIG.enableLightMode && <ThemeToggle />}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

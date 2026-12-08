@@ -16,7 +16,7 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         className="group relative flex items-center gap-2.5 px-4 py-3 bg-[#0B7A3B] hover:bg-[#08612E] text-white rounded-xl shadow-xl shadow-[#0B7A3B]/25 transition-all duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0B7A3B]"
-        aria-label={`Chat with MEX Automation on WhatsApp (${number})`}
+        aria-label={`Chat with Us on WhatsApp (${number})`}
       >
         <span className="relative flex items-center justify-center">
           <MessageCircle className="w-5 h-5 fill-current" />

@@ -59,14 +59,14 @@ export const industries: {
 
 export function IndustriesSection() {
   return (
-    <section className="py-20 md:py-28 bg-card/15 border-y border-border/30">
+    <section className="py-20 md:py-28 border-y border-border/25">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-3">
               Sectors
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-foreground">
               Built for{" "}
               <MexHighlight tone="magenta">Dairy</MexHighlight>,{" "}
               <MexHighlight tone="blue">Food</MexHighlight> &amp;{" "}
@@ -87,7 +87,7 @@ export function IndustriesSection() {
             return (
               <div
                 key={ind.slug}
-                className="p-7 rounded-2xl border border-border/60 bg-background/60 hover:bg-background hover:border-brand-blue/50 transition-all duration-300 flex flex-col justify-between group"
+                className="p-7 rounded-2xl sm:rounded-[24px] border border-border/60 bg-card/45 backdrop-blur-md hover:bg-card/70 hover:border-brand-blue/50 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
