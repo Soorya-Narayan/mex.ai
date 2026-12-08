@@ -108,15 +108,27 @@ export function Header({ productGroups }: HeaderProps) {
     setProductsDropdownOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-all duration-300",
-        scrolled
-          ? "bg-background/85 backdrop-blur-md border-b border-border/60 shadow-lg shadow-black/5"
-          : "bg-background/60 backdrop-blur-sm border-b border-border/30"
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-50 w-full transition-all duration-300",
+          scrolled || mobileMenuOpen
+            ? "bg-background/95 backdrop-blur-md border-b border-border/60 shadow-lg shadow-black/5"
+            : "bg-background/60 backdrop-blur-sm border-b border-border/30"
+        )}
+      >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
         <Logo variant="lockup" height={38} priority />
@@ -303,6 +315,7 @@ export function Header({ productGroups }: HeaderProps) {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2.5 rounded-xl border border-border bg-background/80 text-foreground focus-visible:ring-2 focus-visible:ring-brand-cyan"
+            aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? (
@@ -313,8 +326,9 @@ export function Header({ productGroups }: HeaderProps) {
           </button>
         </div>
       </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer — rendered outside <header> so backdrop-filter never clips fixed positioning */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -322,9 +336,22 @@ export function Header({ productGroups }: HeaderProps) {
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: prefersReducedMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-background/98 backdrop-blur-2xl z-40 p-6 overflow-y-auto border-t border-border flex flex-col justify-between"
+            className="lg:hidden fixed inset-x-0 top-20 bottom-0 z-50 bg-background/95 backdrop-blur-xl p-6 pb-10 overflow-y-auto overscroll-contain border-t border-border/60 flex flex-col justify-between"
           >
             <div className="space-y-6">
+              <div className="flex items-center justify-between pb-2 border-b border-border/50">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Products
+                </span>
+                <Link
+                  href="/products"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-xs font-semibold text-brand-cyan inline-flex items-center gap-1"
+                >
+                  View All <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+
               {productGroups.map((group) => (
                 <div key={group.category}>
                   <div className="text-xs font-semibold uppercase tracking-wider text-brand-cyan mb-2">
@@ -335,7 +362,7 @@ export function Header({ productGroups }: HeaderProps) {
                       <Link
                         key={p.slug}
                         href={`/products/${p.slug}`}
-                        className="flex flex-col p-3 rounded-xl bg-card/60 border border-border/60 hover:border-brand-cyan/50"
+                        className="flex flex-col p-3 rounded-xl bg-card/80 border border-border/60 hover:border-brand-cyan/50 transition-colors"
                         onClick={() => setMobileMenuOpen(false)}
                       >
                         <span className="font-semibold text-sm text-foreground">
@@ -354,12 +381,12 @@ export function Header({ productGroups }: HeaderProps) {
                 <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
                   Navigation
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   {navLinks.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="px-3 py-2 text-base font-medium rounded-lg text-foreground hover:bg-muted"
+                      className="px-3 py-2.5 text-base font-medium rounded-lg text-foreground hover:bg-muted transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {link.name}
@@ -382,6 +409,6 @@ export function Header({ productGroups }: HeaderProps) {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
