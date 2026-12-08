@@ -25,7 +25,7 @@ export function Footer({ products }: FooterProps) {
 
   return (
     <footer
-      className="w-full bg-card/60 border-t border-border mt-auto"
+      className="w-full bg-card/35 backdrop-blur-sm border-t border-border/50 mt-auto"
       role="contentinfo"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-20">

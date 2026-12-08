@@ -27,10 +27,11 @@ export const SITE_CONFIG: {
     careersEmail: "careers@mexautomation.in",
     linkedinUrl: "https://www.linkedin.com/company/mexai",
     githubUrl: "https://github.com/MEX-AI-Kochi",
-    address: null,
-    phone: null,
-    whatsappNumber: null,
-    mapEmbedUrl: null,
+    address: "Jayanthi Road, Opp. Nucleus Mall, Maradu, Ernakulam, Kerala - 682304",
+    phone: "+91 9746 266 633",
+    whatsappNumber: "+91 9746 266 633",
+    mapEmbedUrl:
+      "https://maps.google.com/maps?q=Jayanthi+Road,+Opp.+Nucleus+Mall,+Maradu,+Ernakulam,+Kerala+682304&output=embed",
   },
 };
 

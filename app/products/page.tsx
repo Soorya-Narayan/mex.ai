@@ -49,10 +49,7 @@ export default function ProductsPage() {
         ])}
       />
       {/* Hero */}
-      <section className="relative pt-20 pb-16 overflow-hidden">
-        <div className="absolute inset-0 -z-10 opacity-30 dark:opacity-20">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-r from-brand-magenta/20 via-brand-blue/20 to-brand-cyan/20 rounded-full blur-[120px]" />
-        </div>
+      <section className="relative pt-20 pb-16">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-1.5 text-sm text-muted-foreground mb-8">

@@ -88,10 +88,7 @@ export default async function ProductPage({ params }: Props) {
         ])}
       />
       {/* Hero */}
-      <section className="relative pt-20 pb-16 overflow-hidden border-b border-border/40">
-        <div className="absolute inset-0 -z-10 opacity-20 dark:opacity-15">
-          <div className="absolute top-0 left-1/4 w-[600px] h-[300px] bg-gradient-to-r from-brand-magenta/30 via-brand-blue/30 to-brand-cyan/30 rounded-full blur-[100px]" />
-        </div>
+      <section className="relative pt-20 pb-16 border-b border-border/40">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav

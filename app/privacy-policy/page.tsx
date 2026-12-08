@@ -34,9 +34,10 @@ export default function PrivacyPolicyPage() {
             structured draft prepared for India&apos;s Digital Personal Data
             Protection Act, 2023 (DPDP Act 2023). It{" "}
             <strong>must be reviewed and approved by a qualified lawyer</strong>{" "}
-            and all bracketed placeholders (<code className="font-mono">[NAME, EMAIL]</code>,{" "}
-            <code className="font-mono">[ADDRESS]</code>) must be populated
-            before production launch.
+            and remaining bracketed placeholders (
+            <code className="font-mono">[NAME, EMAIL]</code>,{" "}
+            <code className="font-mono">[RETENTION PERIOD]</code>) must be
+            populated before production launch.
           </div>
         </div>
 
@@ -57,7 +58,11 @@ export default function PrivacyPolicyPage() {
               MEX Automation (&ldquo;MEX&rdquo;, &ldquo;we&rdquo;,
               &ldquo;our&rdquo;, or &ldquo;us&rdquo;), operating the website{" "}
               <strong>mexautomation.in</strong> and having its office at{" "}
-              <span className="font-mono text-foreground">[ADDRESS]</span>, acts
+              <span className="text-foreground font-medium">
+                Jayanthi Road, Opp. Nucleus Mall, Maradu, Ernakulam, Kerala -
+                682304
+              </span>
+              , acts
               as a <strong>Data Fiduciary</strong> under the Digital Personal
               Data Protection Act, 2023 (&ldquo;DPDP Act 2023&rdquo;) of India.
               This Privacy Policy explains how we collect, process, store, and
@@ -86,9 +91,11 @@ export default function PrivacyPolicyPage() {
                 applied for, resume/portfolio URL, and cover note.
               </li>
               <li>
-                <strong>Security & Rate-Limiting Metadata:</strong> Anonymized
-                or truncated IP address and Cloudflare Turnstile verification
-                tokens strictly for spam prevention and security protection.
+                <strong>Security &amp; Rate-Limiting Metadata:</strong>{" "}
+                Cryptographically hashed IP address (HMAC-SHA256) used solely
+                for rate limiting, and transient Cloudflare Turnstile
+                verification strictly for spam prevention and security
+                protection.
               </li>
               <li>
                 <strong>Analytics Data (Strictly Opt-In):</strong> Aggregated
@@ -207,11 +214,11 @@ export default function PrivacyPolicyPage() {
               7. Cookies & Tracking Technologies
             </h2>
             <p>
-              Our website uses a strict opt-in cookie consent manager with three
+              Our website uses a strict opt-in cookie consent manager with two
               categories: <strong>Necessary</strong> (theme preference, consent
-              record, security), <strong>Analytics</strong> (Google Analytics 4),
-              and <strong>Marketing</strong>. Non-essential scripts never load
-              prior to your affirmative consent.
+              record, security) and <strong>Analytics</strong> (Google Analytics
+              4). Non-essential scripts never load prior to your affirmative
+              consent.
             </p>
           </section>
 
@@ -261,11 +268,19 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 <strong>Postal Address:</strong>{" "}
-                <span className="font-mono text-foreground">[ADDRESS]</span>
+                <span className="text-foreground">
+                  Jayanthi Road, Opp. Nucleus Mall, Maradu, Ernakulam, Kerala -
+                  682304
+                </span>
               </p>
               <p>
                 <strong>Phone:</strong>{" "}
-                <span className="font-mono text-foreground">[PHONE]</span>
+                <a
+                  href="tel:+919746266633"
+                  className="text-foreground hover:text-brand-cyan transition-colors"
+                >
+                  +91 9746 266 633
+                </a>
               </p>
               <p className="text-xs text-muted-foreground pt-2">
                 We acknowledge all grievances within 48 hours and endeavour to

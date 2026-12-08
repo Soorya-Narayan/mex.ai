@@ -100,9 +100,6 @@ export function CookieConsentBanner({ nonce }: { nonce?: string }) {
             cookies: [{ name: /^(_ga|_gid|_gat)/ }],
           },
         },
-        marketing: {
-          enabled: false,
-        },
       },
       language: {
         default: "en",
@@ -111,7 +108,7 @@ export function CookieConsentBanner({ nonce }: { nonce?: string }) {
             consentModal: {
               title: "Privacy & Cookie Preferences",
               description:
-                "We use strictly necessary cookies to run this site and optional analytics/marketing cookies to improve your experience. Non-essential scripts (such as Google Analytics 4) never load unless you explicitly accept them.",
+                "We use strictly necessary cookies to run this site and optional analytics cookies to improve your experience. Non-essential scripts (such as Google Analytics 4) never load unless you explicitly accept them.",
               acceptAllBtn: "Accept all",
               acceptNecessaryBtn: "Reject all",
               showPreferencesBtn: "Customize",
@@ -141,12 +138,6 @@ export function CookieConsentBanner({ nonce }: { nonce?: string }) {
                   description:
                     "Helps us understand aggregated page visits and site performance. Loaded only after you opt in, and stopped immediately if withdrawn.",
                   linkedCategory: "analytics",
-                },
-                {
-                  title: "Marketing Cookies",
-                  description:
-                    "Used to measure the effectiveness of industrial events, campaigns, and LinkedIn outreach.",
-                  linkedCategory: "marketing",
                 },
               ],
             },

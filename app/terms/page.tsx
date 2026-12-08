@@ -160,7 +160,11 @@ export default function TermsPage() {
                 sales@mexautomation.in
               </a>{" "}
               or by mail at{" "}
-              <span className="font-mono text-foreground">[ADDRESS]</span>.
+              <span className="text-foreground font-medium">
+                Jayanthi Road, Opp. Nucleus Mall, Maradu, Ernakulam, Kerala -
+                682304
+              </span>
+              .
             </p>
           </section>
         </div>

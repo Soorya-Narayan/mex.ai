@@ -6,10 +6,7 @@ import { MexHighlight } from "@/components/brand/MexHighlight";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32">
-      {/* Background Ambient Glow & Wave Motif echoing logo */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-brand-magenta/15 via-brand-blue/15 to-brand-cyan/15 rounded-full blur-[120px] pointer-events-none -z-10" />
-
+    <section className="relative overflow-x-clip pt-12 pb-20 md:pt-20 md:pb-32">
       {/* Subtle Logo Ribbon Motif in SVG background */}
       <div className="absolute inset-0 pointer-events-none -z-10 opacity-20 dark:opacity-25 flex items-center justify-center">
         <svg

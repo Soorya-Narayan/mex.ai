@@ -114,10 +114,7 @@ export default function IndustriesPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative pt-20 pb-16 border-b border-border/40 overflow-hidden">
-        <div className="absolute inset-0 -z-10 opacity-20">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-gradient-to-r from-brand-magenta/25 via-brand-blue/25 to-brand-cyan/25 rounded-full blur-[110px]" />
-        </div>
+      <section className="relative pt-20 pb-16 border-b border-border/40">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"

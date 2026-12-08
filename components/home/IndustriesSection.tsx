@@ -59,7 +59,7 @@ export const industries: {
 
 export function IndustriesSection() {
   return (
-    <section className="py-20 md:py-28 bg-card/30 border-y border-border/40">
+    <section className="py-20 md:py-28 bg-card/15 border-y border-border/30">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div className="max-w-2xl">

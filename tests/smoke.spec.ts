@@ -216,4 +216,32 @@ test.describe("MEX Automation Marketing Website — Smoke, Content & A11y Audit"
     await bottomHighlight.scrollIntoViewIfNeeded();
     await expect(bottomHighlight).toHaveAttribute("data-highlighted", "true");
   });
+
+  test("security.txt is served at /.well-known/security.txt per RFC 9116", async ({
+    request,
+  }) => {
+    const res = await request.get("/.well-known/security.txt");
+    expect(res.status()).toBe(200);
+    const body = await res.text();
+    expect(body).toContain("Contact: mailto:sales@mexautomation.in");
+    expect(body).toContain("Expires:");
+    expect(body).toContain(
+      "Canonical: https://mexautomation.in/.well-known/security.txt"
+    );
+  });
+
+  test("Contact page displays official address, phone, and email without placeholders", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    const bodyText = await page.locator("body").innerText();
+    expect(bodyText).toContain("sales@mexautomation.in");
+    expect(bodyText).toContain("+91 9746 266 633");
+    expect(bodyText).toContain(
+      "Jayanthi Road, Opp. Nucleus Mall, Maradu, Ernakulam, Kerala - 682304"
+    );
+    expect(bodyText).not.toContain("[ADDRESS]");
+    expect(bodyText).not.toContain("[PHONE]");
+    expect(bodyText).not.toContain("[WHATSAPP");
+  });
 });

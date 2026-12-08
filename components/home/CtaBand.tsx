@@ -5,10 +5,7 @@ import { MexHighlight } from "@/components/brand/MexHighlight";
 
 export function CtaBand() {
   return (
-    <section className="py-20 md:py-28 relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[380px] bg-gradient-to-r from-brand-magenta/10 via-brand-blue/15 to-brand-cyan/15 rounded-full blur-[140px] pointer-events-none -z-10" />
-
+    <section className="py-20 md:py-28 relative overflow-x-clip">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-10 sm:p-16 lg:p-20 text-center overflow-hidden shadow-2xl">
           {/* Subtle gradient accent along top border */}

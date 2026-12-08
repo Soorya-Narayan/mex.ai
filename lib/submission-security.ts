@@ -1,3 +1,4 @@
+import { createHmac } from "crypto";
 import { NextRequest } from "next/server";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
@@ -5,20 +6,36 @@ import * as Sentry from "@sentry/nextjs";
 import DOMPurify from "isomorphic-dompurify";
 import { env } from "@/lib/env";
 
-// ─── Rate Limiter (5 submissions per IP per 10 minutes) ──────────────────────
+// ─── Rate Limiter (5 submissions per hashed IP per 10 minutes) ───────────────
 
-const upstashLimiter =
+export type RateLimitScope = "contact" | "careers";
+
+const redisClient =
   env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN
-    ? new Ratelimit({
-        redis: new Redis({
-          url: env.UPSTASH_REDIS_REST_URL,
-          token: env.UPSTASH_REDIS_REST_TOKEN,
-        }),
-        limiter: Ratelimit.slidingWindow(5, "10 m"),
-        analytics: false,
-        prefix: "mex:ratelimit:submission",
+    ? new Redis({
+        url: env.UPSTASH_REDIS_REST_URL,
+        token: env.UPSTASH_REDIS_REST_TOKEN,
       })
     : null;
+
+const upstashLimiters: Record<RateLimitScope, Ratelimit | null> = {
+  contact: redisClient
+    ? new Ratelimit({
+        redis: redisClient,
+        limiter: Ratelimit.slidingWindow(5, "10 m"),
+        analytics: false,
+        prefix: "mex:ratelimit:contact",
+      })
+    : null,
+  careers: redisClient
+    ? new Ratelimit({
+        redis: redisClient,
+        limiter: Ratelimit.slidingWindow(5, "10 m"),
+        analytics: false,
+        prefix: "mex:ratelimit:careers",
+      })
+    : null,
+};
 
 export function getClientIp(req: NextRequest): string {
   const netlifyIp = req.headers.get("x-nf-client-connection-ip")?.trim();
@@ -42,17 +59,37 @@ export function getClientIp(req: NextRequest): string {
   return "127.0.0.1";
 }
 
+/**
+ * One-way keyed HMAC-SHA256 hash of a client IP so raw IP addresses are never
+ * stored in Upstash Redis keys or in-memory rate-limit buckets.
+ */
+export function hashClientIp(ip: string): string {
+  const key =
+    env.UPSTASH_REDIS_REST_TOKEN ||
+    env.CLOUDFLARE_TURNSTILE_SECRET_KEY ||
+    "mex-local-dev-ratelimit-key";
+  return createHmac("sha256", key)
+    .update(`mex-rl:${ip.trim().toLowerCase()}`)
+    .digest("hex");
+}
+
 export type RateLimitStatus = "allowed" | "rate_limited" | "unavailable";
 
 const devMemoryBuckets = new Map<string, number[]>();
 
-export async function checkRateLimit(ip: string): Promise<RateLimitStatus> {
+export async function checkRateLimit(
+  ip: string,
+  scope: RateLimitScope = "contact"
+): Promise<RateLimitStatus> {
+  const hashedIp = hashClientIp(ip);
+  const limiter = upstashLimiters[scope];
+
   if (env.NODE_ENV === "production") {
-    if (!upstashLimiter) {
+    if (!limiter) {
       return "unavailable";
     }
     try {
-      const { success } = await upstashLimiter.limit(ip);
+      const { success } = await limiter.limit(hashedIp);
       return success ? "allowed" : "rate_limited";
     } catch (err) {
       Sentry.captureException(err);
@@ -61,9 +98,9 @@ export async function checkRateLimit(ip: string): Promise<RateLimitStatus> {
   }
 
   // Non-production local development/testing fallback
-  if (upstashLimiter) {
+  if (limiter) {
     try {
-      const { success } = await upstashLimiter.limit(ip);
+      const { success } = await limiter.limit(hashedIp);
       return success ? "allowed" : "rate_limited";
     } catch (err) {
       Sentry.captureException(err);
@@ -71,19 +108,20 @@ export async function checkRateLimit(ip: string): Promise<RateLimitStatus> {
     }
   }
 
+  const bucketKey = `${scope}:${hashedIp}`;
   const now = Date.now();
   const windowMs = 10 * 60 * 1000;
-  const timestamps = (devMemoryBuckets.get(ip) ?? []).filter(
+  const timestamps = (devMemoryBuckets.get(bucketKey) ?? []).filter(
     (t) => now - t < windowMs
   );
 
   if (timestamps.length >= 5) {
-    devMemoryBuckets.set(ip, timestamps);
+    devMemoryBuckets.set(bucketKey, timestamps);
     return "rate_limited";
   }
 
   timestamps.push(now);
-  devMemoryBuckets.set(ip, timestamps);
+  devMemoryBuckets.set(bucketKey, timestamps);
   return "allowed";
 }
 
@@ -141,4 +179,3 @@ export function cleanText(input: string): string {
     ALLOWED_ATTR: [],
   });
 }
-

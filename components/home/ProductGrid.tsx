@@ -19,7 +19,7 @@ export function ProductGrid() {
   const products = getAllProducts();
 
   return (
-    <section className="py-20 md:py-28 bg-background relative">
+    <section className="py-20 md:py-28 relative">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-14">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-brand-cyan mb-3">

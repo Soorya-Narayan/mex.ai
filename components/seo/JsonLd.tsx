@@ -42,9 +42,18 @@ export function getOrganizationJsonLd() {
       "https://www.linkedin.com/company/mexai",
       "https://github.com/MEX-AI-Kochi",
     ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Jayanthi Road, Opp. Nucleus Mall, Maradu",
+      addressLocality: "Ernakulam",
+      addressRegion: "Kerala",
+      postalCode: "682304",
+      addressCountry: "IN",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
+      telephone: "+91-9746-266-633",
       email: "sales@mexautomation.in",
       url: `${BASE_URL}/contact`,
       areaServed: "IN",

@@ -88,17 +88,38 @@
     background-color: hsl(var(--background));
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased min-h-screen flex flex-col selection:bg-brand-blue selection:text-white;
+    @apply text-foreground font-sans antialiased min-h-screen flex flex-col selection:bg-brand-blue selection:text-white;
+    position: relative;
+    background-color: transparent;
   }
 
-  /* Subtle dark-mode ambient background mesh */
-  html.dark body {
+  /* Continuous full-viewport MEX ambient gradient visible throughout every page (Safari-safe fixed layer) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  html.dark body::before {
     background-color: #05050A;
     background-image:
-      radial-gradient(at 15% 0%, rgba(232, 28, 230, 0.07) 0px, transparent 45%),
-      radial-gradient(at 85% 5%, rgba(18, 238, 245, 0.07) 0px, transparent 45%),
-      radial-gradient(at 50% 50%, rgba(26, 43, 219, 0.05) 0px, transparent 60%);
-    background-attachment: fixed;
+      radial-gradient(at 12% 10%, rgba(232, 28, 230, 0.12) 0px, transparent 52%),
+      radial-gradient(at 88% 12%, rgba(18, 238, 245, 0.11) 0px, transparent 50%),
+      radial-gradient(at 50% 48%, rgba(26, 43, 219, 0.11) 0px, transparent 60%),
+      radial-gradient(at 16% 88%, rgba(138, 12, 240, 0.10) 0px, transparent 52%),
+      radial-gradient(at 85% 86%, rgba(31, 169, 240, 0.10) 0px, transparent 52%);
+  }
+
+  html.light body::before {
+    background-color: hsl(210 40% 98%);
+    background-image:
+      radial-gradient(at 12% 10%, rgba(232, 28, 230, 0.065) 0px, transparent 50%),
+      radial-gradient(at 88% 12%, rgba(0, 184, 217, 0.075) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(26, 43, 219, 0.045) 0px, transparent 58%),
+      radial-gradient(at 16% 88%, rgba(138, 12, 240, 0.055) 0px, transparent 52%),
+      radial-gradient(at 85% 86%, rgba(31, 169, 240, 0.06) 0px, transparent 52%);
   }
 
   /* Accessibility: Visible Focus Rings */
