@@ -101,11 +101,11 @@ export default function ProductsPage() {
                       return (
                         <article
                           key={product.slug}
-                          className="mex-dark-stage md:col-span-2 group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/25 transition-colors duration-500 hover:border-brand-cyan/35"
+                          className="mex-dark-stage md:col-span-2 group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.11] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-500 hover:border-brand-cyan/40"
                         >
                           <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-40 transition-opacity duration-500 group-hover:opacity-100"
+                            className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-45 transition-opacity duration-500 group-hover:opacity-100"
                           />
                           <div className="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[440px]">
                             <div className="relative z-10 lg:col-span-5 px-6 pt-10 pb-8 sm:px-10 lg:py-14 lg:pl-14 lg:pr-6 text-center flex flex-col items-center justify-center">
@@ -119,14 +119,14 @@ export default function ProductsPage() {
                                 <Link
                                   href={`/products/${product.slug}`}
                                   aria-label={`Learn more about ${p.title}`}
-                                  className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-sm shadow-lg shadow-brand-blue/30 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                                  className="mex-btn-primary px-6 py-3 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
                                 >
                                   Learn more
                                 </Link>
                                 <Link
                                   href={`/contact?interest=${product.slug}`}
                                   aria-label={`Request Demo — ${p.title}`}
-                                  className="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-[#12EEF5]/60 text-[#12EEF5] hover:bg-[#12EEF5]/12 font-semibold text-sm transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                                  className="mex-btn-secondary px-6 py-3 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
                                 >
                                   Request Demo
                                 </Link>
@@ -137,7 +137,7 @@ export default function ProductsPage() {
                               href={`/products/${product.slug}`}
                               tabIndex={-1}
                               aria-hidden="true"
-                              className="relative block w-full aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[460px] lg:col-span-7 overflow-hidden bg-[#070913]"
+                              className="relative block w-full aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[440px] lg:col-span-7 overflow-hidden"
                             >
                               {showcase && (
                                 <Image
@@ -145,10 +145,9 @@ export default function ProductsPage() {
                                   alt={showcase.alt}
                                   fill
                                   sizes="(max-width: 1024px) 100vw, 58vw"
-                                  className="object-contain object-center p-3 sm:p-5 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                                  className="object-contain object-center p-14 sm:p-20 lg:p-24 drop-shadow-[0_24px_38px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                                 />
                               )}
-                              <div className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#070913] to-transparent" />
                             </Link>
                           </div>
                         </article>
@@ -158,11 +157,11 @@ export default function ProductsPage() {
                     return (
                       <article
                         key={product.slug}
-                        className="mex-dark-stage group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.08] shadow-xl shadow-black/20 flex flex-col justify-between min-h-[500px] sm:min-h-[560px] transition-colors duration-500 hover:border-brand-cyan/35"
+                        className="mex-dark-stage group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.11] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col justify-between min-h-[500px] sm:min-h-[560px] transition-colors duration-500 hover:border-brand-cyan/40"
                       >
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-35 transition-opacity duration-500 group-hover:opacity-100"
+                          className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-40 transition-opacity duration-500 group-hover:opacity-100"
                         />
 
                         <div className="relative z-10 pt-10 sm:pt-12 pb-3 px-6 sm:px-10 text-center flex flex-col items-center">
@@ -176,14 +175,14 @@ export default function ProductsPage() {
                             <Link
                               href={`/products/${product.slug}`}
                               aria-label={`Learn more about ${p.title}`}
-                              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-sm shadow-md shadow-brand-blue/25 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                              className="mex-btn-primary px-5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
                             >
                               Learn more
                             </Link>
                             <Link
                               href={`/contact?interest=${product.slug}`}
                               aria-label={`Request Demo — ${p.title}`}
-                              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#12EEF5]/60 text-[#12EEF5] hover:bg-[#12EEF5]/12 font-semibold text-sm transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                              className="mex-btn-secondary px-5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
                             >
                               Request Demo
                             </Link>
@@ -194,7 +193,7 @@ export default function ProductsPage() {
                           href={`/products/${product.slug}`}
                           tabIndex={-1}
                           aria-hidden="true"
-                          className="relative block w-full aspect-[4/3] mt-auto overflow-hidden bg-[#070913]"
+                          className="relative block w-full aspect-[4/3] mt-auto overflow-hidden"
                         >
                           {showcase && (
                             <Image
@@ -202,10 +201,9 @@ export default function ProductsPage() {
                               alt={showcase.alt}
                               fill
                               sizes="(max-width: 768px) 100vw, 50vw"
-                              className="object-contain object-center px-3 pb-3 sm:px-5 sm:pb-5 transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                              className="object-contain object-center px-14 pb-16 pt-8 sm:px-24 sm:pb-20 sm:pt-10 drop-shadow-[0_22px_34px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                             />
                           )}
-                          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#070913] via-[#070913]/40 to-transparent" />
                         </Link>
                       </article>
                     );
@@ -222,7 +220,7 @@ export default function ProductsPage() {
             </p>
             <Link
               href="/contact?interest=request-demo"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-base shadow-lg shadow-brand-blue/30 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan outline-none"
+              className="mex-btn-primary px-8 py-4 text-base focus-visible:ring-2 focus-visible:ring-brand-cyan outline-none"
             >
               Book a free scoping call <ArrowRight className="w-5 h-5" />
             </Link>

@@ -40,28 +40,28 @@ function FlagshipShowcase({
   const showcase = getProductShowcaseMeta(product.slug);
 
   return (
-    <article className="mex-dark-stage group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.08] shadow-2xl shadow-black/25 transition-colors duration-500 hover:border-brand-cyan/35">
+    <article className="mex-dark-stage group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.11] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors duration-500 hover:border-brand-cyan/40">
       {/* Subtle MEX spectrum top hairline that illuminates on hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-45 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-50 transition-opacity duration-500 group-hover:opacity-100"
       />
 
-      {/* Soft ambient MEX aura behind hardware */}
+      {/* Soft ambient MEX aura inside the glass card */}
       {showcase && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-16 bg-gradient-to-tr ${showcase.glowClass} blur-3xl opacity-30 transition-opacity duration-700 group-hover:opacity-55`}
+          className={`pointer-events-none absolute -inset-16 bg-gradient-to-tr ${showcase.glowClass} blur-3xl opacity-35 transition-opacity duration-700 group-hover:opacity-60`}
         />
       )}
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center min-h-[440px] lg:min-h-[520px]">
-        {/* Standalone Studio Product Visual */}
+      <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center min-h-[440px] lg:min-h-[520px]">
+        {/* Standalone Transparent Studio Product Visual */}
         <Link
           href={`/products/${product.slug}`}
           tabIndex={-1}
           aria-hidden="true"
-          className={`relative block w-full aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[520px] lg:col-span-7 overflow-hidden bg-[#070913] ${
+          className={`relative block w-full aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[500px] lg:col-span-7 overflow-hidden ${
             reverse ? "lg:order-2" : "lg:order-1"
           }`}
         >
@@ -72,21 +72,12 @@ function FlagshipShowcase({
               fill
               priority={priority}
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-contain object-center p-3 sm:p-5 lg:p-6 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="object-contain object-center p-14 sm:p-20 lg:p-24 drop-shadow-[0_24px_38px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
           )}
-          {/* Seamless edge blend into the #070913 obsidian stage */}
-          <div
-            className={`pointer-events-none hidden lg:block absolute inset-y-0 w-24 ${
-              reverse
-                ? "left-0 bg-gradient-to-r from-[#070913] to-transparent"
-                : "right-0 bg-gradient-to-l from-[#070913] to-transparent"
-            }`}
-          />
-          <div className="pointer-events-none lg:hidden absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#070913] to-transparent" />
         </Link>
 
-        {/* Centered Apple-style Editorial Copy & Dual Action Buttons */}
+        {/* Centered Apple-style Editorial Copy & MEX Spectrum Action Buttons */}
         <div
           className={`relative z-10 lg:col-span-5 px-6 pt-10 pb-8 sm:px-10 lg:py-16 flex flex-col items-center text-center justify-center order-first ${
             reverse
@@ -105,14 +96,14 @@ function FlagshipShowcase({
             <Link
               href={`/products/${product.slug}`}
               aria-label={`Learn more about ${p.title}`}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-sm sm:text-[15px] shadow-lg shadow-brand-blue/30 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+              className="mex-btn-primary px-6 py-3 text-sm sm:text-[15px] focus-visible:ring-2 focus-visible:ring-brand-cyan"
             >
               Learn more
             </Link>
             <Link
               href={`/contact?interest=${product.slug}`}
               aria-label={`Request Demo — ${p.title}`}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-[#12EEF5]/60 text-[#12EEF5] hover:bg-[#12EEF5]/12 font-semibold text-sm sm:text-[15px] transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+              className="mex-btn-secondary px-6 py-3 text-sm sm:text-[15px] focus-visible:ring-2 focus-visible:ring-brand-cyan"
             >
               Request Demo
             </Link>
@@ -132,18 +123,18 @@ function EditorialProductTile({
   const showcase = getProductShowcaseMeta(product.slug);
 
   return (
-    <article className="mex-dark-stage group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.08] shadow-xl shadow-black/20 flex flex-col justify-between min-h-[510px] sm:min-h-[590px] transition-colors duration-500 hover:border-brand-cyan/35">
+    <article className="mex-dark-stage group relative rounded-2xl sm:rounded-[28px] overflow-hidden border border-white/[0.11] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col justify-between min-h-[510px] sm:min-h-[590px] transition-colors duration-500 hover:border-brand-cyan/40">
       {/* Subtle top MEX hairline glow on hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-35 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute top-0 inset-x-0 z-20 h-[2px] bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-40 transition-opacity duration-500 group-hover:opacity-100"
       />
 
       {/* Soft ambient MEX aura */}
       {showcase && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute -inset-16 bg-gradient-to-tr ${showcase.glowClass} blur-3xl opacity-25 transition-opacity duration-700 group-hover:opacity-50`}
+          className={`pointer-events-none absolute -inset-16 bg-gradient-to-tr ${showcase.glowClass} blur-3xl opacity-30 transition-opacity duration-700 group-hover:opacity-55`}
         />
       )}
 
@@ -160,26 +151,26 @@ function EditorialProductTile({
           <Link
             href={`/products/${product.slug}`}
             aria-label={`Learn more about ${p.title}`}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-sm shadow-md shadow-brand-blue/25 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+            className="mex-btn-primary px-5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
           >
             Learn more
           </Link>
           <Link
             href={`/contact?interest=${product.slug}`}
             aria-label={`Request Demo — ${p.title}`}
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-[#12EEF5]/60 text-[#12EEF5] hover:bg-[#12EEF5]/12 font-semibold text-sm transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+            className="mex-btn-secondary px-5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
           >
             Request Demo
           </Link>
         </div>
       </div>
 
-      {/* Bottom Standalone Studio Product Render */}
+      {/* Bottom Standalone Transparent Studio Product Render */}
       <Link
         href={`/products/${product.slug}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block w-full aspect-[4/3] mt-auto overflow-hidden bg-[#070913]"
+        className="relative block w-full aspect-[4/3] mt-auto overflow-hidden"
       >
         {showcase && (
           <Image
@@ -187,11 +178,9 @@ function EditorialProductTile({
             alt={showcase.alt}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain object-center px-3 pb-3 sm:px-5 sm:pb-5 transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+            className="object-contain object-center px-14 pb-16 pt-8 sm:px-24 sm:pb-20 sm:pt-10 drop-shadow-[0_22px_34px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         )}
-        {/* Seamless fade between top typography and studio hardware */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#070913] via-[#070913]/40 to-transparent" />
       </Link>
     </article>
   );
@@ -209,7 +198,7 @@ export function ProductGrid() {
   );
 
   return (
-    <section id="products" aria-label="MEX Automation Products" className="pb-16 md:pb-24 relative">
+    <section id="products" aria-label="MEX Automation Products" className="pb-12 md:pb-16 relative">
       <div className="mx-auto max-w-[1440px] px-3 sm:px-4 space-y-3 sm:space-y-4">
         {/* Stacked Full-Width Flagship Showcases */}
         {flagshipProducts.map((product, index) => (
@@ -232,7 +221,7 @@ export function ProductGrid() {
         <div className="pt-8 text-center">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-border/80 bg-card/55 backdrop-blur-md hover:bg-muted/80 text-foreground font-semibold text-sm transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+            className="mex-btn-secondary px-7 py-3.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
           >
             Compare All Products by Category
             <ArrowRight className="w-4 h-4 text-brand-cyan" />

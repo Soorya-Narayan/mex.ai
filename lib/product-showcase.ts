@@ -15,7 +15,7 @@ export type ProductShowcaseMeta = {
 
 export const PRODUCT_SHOWCASE_MAP: Record<string, ProductShowcaseMeta> = {
   "crate-pouch-counting": {
-    image: "/products/showcase/crate-pouch-counting.jpg",
+    image: "/products/showcase/crate-pouch-counting.png",
     alt: "MEX Crate & Pouch Counting standalone edge vision camera mounted above a dairy crate conveyor",
     glowClass:
       "from-brand-magenta/18 via-brand-blue/14 to-brand-cyan/18",
@@ -24,7 +24,7 @@ export const PRODUCT_SHOWCASE_MAP: Record<string, ProductShowcaseMeta> = {
     highlightPhrase: "Edge-AI crate auditing",
   },
   heatwatch: {
-    image: "/products/showcase/heatwatch.jpg",
+    image: "/products/showcase/heatwatch.png",
     alt: "MEX HeatWatch flush-mount industrial touchscreen kiosk paired with an 8-channel RTD sensor module",
     glowClass:
       "from-brand-violet/18 via-brand-blue/14 to-brand-cyan/18",
@@ -33,7 +33,7 @@ export const PRODUCT_SHOWCASE_MAP: Record<string, ProductShowcaseMeta> = {
     highlightPhrase: "24/7 RTD temperature monitoring",
   },
   "bottle-counting": {
-    image: "/products/showcase/bottle-counting.jpg",
+    image: "/products/showcase/bottle-counting.png",
     alt: "MEX Bottle Detection & Counting overhead machine-vision camera scanning bottles on a conveyor rail",
     glowClass:
       "from-brand-magenta/16 via-brand-violet/14 to-brand-cyan/16",
@@ -42,7 +42,7 @@ export const PRODUCT_SHOWCASE_MAP: Record<string, ProductShowcaseMeta> = {
     highlightPhrase: "Real-time AI bottle counting",
   },
   "data-logger": {
-    image: "/products/showcase/data-logger.jpg",
+    image: "/products/showcase/data-logger.png",
     alt: "MEX Data Logger precision-machined DIN-rail industrial PLC edge telemetry appliance",
     glowClass:
       "from-brand-blue/20 via-brand-sky/14 to-brand-cyan/18",
@@ -51,7 +51,7 @@ export const PRODUCT_SHOWCASE_MAP: Record<string, ProductShowcaseMeta> = {
     highlightPhrase: "1-second PLC logging",
   },
   dashboards: {
-    image: "/products/showcase/dashboards.jpg",
+    image: "/products/showcase/dashboards.png",
     alt: "MEX Dashboards frameless pro monitor and tablet displaying live energy and operations visuals",
     glowClass:
       "from-brand-cyan/18 via-brand-blue/14 to-brand-magenta/14",
@@ -60,7 +60,7 @@ export const PRODUCT_SHOWCASE_MAP: Record<string, ProductShowcaseMeta> = {
     highlightPhrase: "Live energy & operations dashboards",
   },
   "twinforge-studio": {
-    image: "/products/showcase/twinforge-studio.jpg",
+    image: "/products/showcase/twinforge-studio.png",
     alt: "MEX TwinForge Studio workstation displaying a 3D digital twin pasteuriser process skid",
     glowClass:
       "from-brand-violet/18 via-brand-magenta/14 to-brand-cyan/18",

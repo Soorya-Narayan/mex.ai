@@ -78,7 +78,7 @@
     color-scheme: light;
   }
 
-  /* Dedicated dark obsidian studio stage for standalone product showcases (stays high-contrast in both themes) */
+  /* Dedicated translucent obsidian studio stage for standalone product showcases */
   .mex-dark-stage {
     --foreground: 210 40% 98%;
     --muted-foreground: 215 20% 74%;
@@ -88,9 +88,79 @@
     --mex-hl-violet: #BA73FF;
     --mex-hl-blue: #4BB8FF;
     --mex-hl-cyan: #12EEF5;
-    background-color: #070913;
+    background-color: rgba(9, 10, 22, 0.32);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     color: hsl(210 40% 98%);
   }
+}
+
+/* Signature MEX AI logo-spectrum button system (WCAG AA compliant, rectangular-rounded) */
+.mex-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  color: #ffffff;
+  font-weight: 600;
+  background-image: linear-gradient(
+    110deg,
+    #c014c2 0%,
+    #820ce6 35%,
+    #1a2bdb 70%,
+    #0077b6 100%
+  );
+  border: 1px solid rgba(18, 238, 245, 0.42);
+  box-shadow:
+    0 10px 28px -8px rgba(138, 12, 240, 0.55),
+    0 4px 16px -6px rgba(18, 238, 245, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 200ms ease,
+    box-shadow 250ms ease,
+    filter 200ms ease,
+    border-color 200ms ease;
+}
+
+.mex-btn-primary:hover {
+  filter: brightness(1.08);
+  border-color: rgba(18, 238, 245, 0.78);
+  box-shadow:
+    0 14px 34px -8px rgba(232, 28, 230, 0.48),
+    0 6px 22px -6px rgba(18, 238, 245, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.mex-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  color: #f8fafc;
+  font-weight: 600;
+  background:
+    linear-gradient(rgba(9, 11, 24, 0.84), rgba(9, 11, 24, 0.84)) padding-box,
+    linear-gradient(110deg, #e81ce6 0%, #8a0cf0 32%, #1a2bdb 64%, #1fa9f0 85%, #12eef5 100%) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    background-color 200ms ease,
+    box-shadow 250ms ease,
+    transform 200ms ease;
+}
+
+.mex-btn-secondary:hover {
+  background:
+    linear-gradient(rgba(18, 22, 46, 0.78), rgba(18, 22, 46, 0.78)) padding-box,
+    linear-gradient(110deg, #e81ce6 0%, #8a0cf0 32%, #1a2bdb 64%, #1fa9f0 85%, #12eef5 100%) border-box;
+  box-shadow:
+    0 8px 24px -8px rgba(138, 12, 240, 0.4),
+    0 4px 16px -6px rgba(18, 238, 245, 0.28);
 }
 
 @layer base {

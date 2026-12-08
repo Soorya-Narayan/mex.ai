@@ -55,15 +55,15 @@ export function Hero() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
               href="/contact?interest=request-demo"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#1A2BDB] hover:bg-[#2638EE] text-white font-semibold text-base shadow-lg shadow-brand-blue/30 transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+              className="w-full sm:w-auto mex-btn-primary px-7 py-3.5 text-base focus-visible:ring-2 focus-visible:ring-brand-cyan"
             >
               Request a Live Demo
-              <ArrowRight className="w-4 h-4 text-white/90" />
+              <ArrowRight className="w-4 h-4 text-white" />
             </Link>
 
             <Link
               href="#products"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-border/80 bg-card/55 backdrop-blur-md hover:bg-muted/80 text-foreground font-semibold text-base transition-all focus-visible:ring-2 focus-visible:ring-brand-cyan"
+              className="w-full sm:w-auto mex-btn-secondary px-7 py-3.5 text-base focus-visible:ring-2 focus-visible:ring-brand-cyan"
             >
               Explore Products
             </Link>

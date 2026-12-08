@@ -47,10 +47,12 @@ export function Header({ productGroups }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
+  const showHeaderDemoCta = pathname !== "/" || scrolledPastHero;
 
   const openDropdown = () => {
     if (closeTimerRef.current !== null) {
@@ -73,7 +75,9 @@ export function Header({ productGroups }: HeaderProps) {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      setScrolledPastHero(window.scrollY > 360);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -294,19 +298,42 @@ export function Header({ productGroups }: HeaderProps) {
           })}
         </nav>
 
-        {/* Actions (Theme toggle + Request a Demo CTA) */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* Actions (Theme toggle + scroll-revealed Request a Demo CTA on homepage) */}
+        <div className="hidden lg:flex items-center justify-end gap-3 min-w-[176px]">
           {SITE_CONFIG.enableLightMode && <ThemeToggle />}
-          <Link
-            href="/contact?interest=request-demo"
-            className="relative group overflow-hidden rounded-xl p-[1px] focus-visible:ring-2 focus-visible:ring-brand-cyan"
-          >
-            <span className="absolute inset-0 bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan opacity-90 group-hover:opacity-100 transition-opacity" />
-            <span className="relative flex items-center gap-2 px-5 py-2.5 rounded-[11px] bg-background/90 group-hover:bg-background/80 text-foreground font-semibold text-sm transition-all">
-              Request a Demo
-              <ArrowRight className="w-4 h-4 text-brand-cyan group-hover:translate-x-1 transition-transform" />
-            </span>
-          </Link>
+          <AnimatePresence>
+            {showHeaderDemoCta && (
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -8, scale: 0.94 }
+                }
+                animate={
+                  prefersReducedMotion
+                    ? { opacity: 1 }
+                    : { opacity: 1, y: 0, scale: 1 }
+                }
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -6, scale: 0.95 }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0.12 : 0.28,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <Link
+                  href="/contact?interest=request-demo"
+                  className="group mex-btn-secondary px-5 py-2.5 text-sm focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                >
+                  Request a Demo
+                  <ArrowRight className="w-4 h-4 text-brand-cyan transition-transform group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Mobile menu trigger */}
