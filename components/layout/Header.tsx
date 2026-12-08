@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ChevronDown,
   Menu,
@@ -46,13 +47,60 @@ export function Header({ productGroups }: HeaderProps) {
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const openDropdown = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setProductsDropdownOpen(true);
+  };
+
+  const scheduleCloseDropdown = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setProductsDropdownOpen(false);
+      closeTimerRef.current = null;
+    }, 140);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setProductsDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    const handlePointerDown = (e: PointerEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setProductsDropdownOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -80,77 +128,137 @@ export function Header({ productGroups }: HeaderProps) {
         >
           {/* Products Dropdown */}
           <div
+            ref={dropdownRef}
             className="relative"
-            onMouseEnter={() => setProductsDropdownOpen(true)}
-            onMouseLeave={() => setProductsDropdownOpen(false)}
+            onMouseEnter={openDropdown}
+            onMouseLeave={scheduleCloseDropdown}
           >
             <button
               type="button"
               className={cn(
                 "flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-brand-cyan",
-                pathname.startsWith("/products")
+                pathname.startsWith("/products") || productsDropdownOpen
                   ? "text-brand-cyan font-semibold"
                   : "text-foreground/80 hover:text-foreground hover:bg-muted/60"
               )}
               aria-expanded={productsDropdownOpen}
               aria-haspopup="true"
-              onClick={() => setProductsDropdownOpen(!productsDropdownOpen)}
+              onClick={() =>
+                productsDropdownOpen
+                  ? setProductsDropdownOpen(false)
+                  : openDropdown()
+              }
             >
               Products
               <ChevronDown
                 className={cn(
-                  "w-4 h-4 transition-transform duration-200",
+                  "w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   productsDropdownOpen && "rotate-180"
                 )}
               />
             </button>
 
-            {/* Dropdown Menu Panel — grouped by category from MDX */}
-            {productsDropdownOpen && (
-              <div className="absolute top-full left-0 w-[640px] p-5 bg-card/95 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl shadow-black/20 space-y-4 animate-in fade-in slide-in-from-top-2 duration-200">
-                <div className="pb-2 border-b border-border/50 flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Products by Category
-                  </span>
-                  <Link
-                    href="/products"
-                    className="text-xs font-medium text-brand-cyan hover:underline inline-flex items-center gap-1"
-                  >
-                    View All Products <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
+            {/* Animated Dropdown Menu Panel — grouped by category from MDX */}
+            <AnimatePresence>
+              {productsDropdownOpen && (
+                <motion.div
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -10, scale: 0.96 }
+                  }
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 1, y: 0, scale: 1 }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -6, scale: 0.97 }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0.12 : 0.28,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="absolute top-full left-0 pt-2.5 w-[640px] origin-top-left z-50"
+                >
+                  <div className="relative overflow-hidden p-5 bg-card/95 backdrop-blur-xl border border-border/80 rounded-2xl shadow-2xl shadow-black/25 space-y-4">
+                    {/* MEX spectrum top accent line sweeps in */}
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      exit={{ scaleX: 0 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.36,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="absolute top-0 inset-x-0 h-[2px] origin-left bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan"
+                    />
 
-                <div className="space-y-4">
-                  {productGroups.map((group) => {
-                    const GroupIcon = CATEGORY_ICON_MAP[group.category] ?? Cpu;
-                    return (
-                      <div key={group.category}>
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-brand-cyan mb-2 px-1">
-                          <GroupIcon className="w-3.5 h-3.5" />
-                          <span>{group.category}</span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          {group.products.map((product) => (
-                            <Link
-                              key={product.slug}
-                              href={`/products/${product.slug}`}
-                              className="group p-2.5 rounded-xl hover:bg-muted/60 transition-all flex flex-col justify-between border border-transparent hover:border-border/60"
-                            >
-                              <div className="text-sm font-semibold text-foreground group-hover:text-brand-cyan transition-colors">
-                                {product.title}
-                              </div>
-                              <div className="text-xs text-muted-foreground line-clamp-2 mt-0.5">
-                                {product.tagline}
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
+                    <div className="pb-2 border-b border-border/50 flex items-center justify-between">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        Products by Category
+                      </span>
+                      <Link
+                        href="/products"
+                        onClick={() => setProductsDropdownOpen(false)}
+                        className="text-xs font-medium text-brand-cyan hover:underline inline-flex items-center gap-1"
+                      >
+                        View All Products <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    </div>
+
+                    <div className="space-y-4">
+                      {productGroups.map((group, groupIdx) => {
+                        const GroupIcon =
+                          CATEGORY_ICON_MAP[group.category] ?? Cpu;
+                        return (
+                          <motion.div
+                            key={group.category}
+                            initial={
+                              prefersReducedMotion
+                                ? { opacity: 1 }
+                                : { opacity: 0, y: 6 }
+                            }
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{
+                              duration: prefersReducedMotion ? 0 : 0.24,
+                              delay: prefersReducedMotion
+                                ? 0
+                                : 0.04 + groupIdx * 0.045,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                          >
+                            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-brand-cyan mb-2 px-1">
+                              <GroupIcon className="w-3.5 h-3.5" />
+                              <span>{group.category}</span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-2">
+                              {group.products.map((product) => (
+                                <Link
+                                  key={product.slug}
+                                  href={`/products/${product.slug}`}
+                                  onClick={() => setProductsDropdownOpen(false)}
+                                  className="group p-2.5 rounded-xl hover:bg-muted/60 transition-all duration-200 flex flex-col justify-between border border-transparent hover:border-border/60"
+                                >
+                                  <div className="text-sm font-semibold text-foreground group-hover:text-brand-cyan transition-colors">
+                                    {product.title}
+                                  </div>
+                                  <div className="text-xs text-muted-foreground line-clamp-2 mt-0.5">
+                                    {product.tagline}
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Standard Navigation Links */}
@@ -207,65 +315,73 @@ export function Header({ productGroups }: HeaderProps) {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-background/98 backdrop-blur-2xl z-40 p-6 overflow-y-auto border-t border-border flex flex-col justify-between">
-          <div className="space-y-6">
-            {productGroups.map((group) => (
-              <div key={group.category}>
-                <div className="text-xs font-semibold uppercase tracking-wider text-brand-cyan mb-2">
-                  {group.category}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: prefersReducedMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-background/98 backdrop-blur-2xl z-40 p-6 overflow-y-auto border-t border-border flex flex-col justify-between"
+          >
+            <div className="space-y-6">
+              {productGroups.map((group) => (
+                <div key={group.category}>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-brand-cyan mb-2">
+                    {group.category}
+                  </div>
+                  <div className="grid grid-cols-1 gap-2">
+                    {group.products.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/products/${p.slug}`}
+                        className="flex flex-col p-3 rounded-xl bg-card/60 border border-border/60 hover:border-brand-cyan/50"
+                        onClick={() => setMobileMenuOpen(false)}
+                      >
+                        <span className="font-semibold text-sm text-foreground">
+                          {p.title}
+                        </span>
+                        <span className="text-xs text-muted-foreground mt-0.5">
+                          {p.tagline}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 gap-2">
-                  {group.products.map((p) => (
+              ))}
+
+              <div className="pt-4 border-t border-border/60">
+                <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
+                  Navigation
+                </div>
+                <div className="flex flex-col gap-2">
+                  {navLinks.map((link) => (
                     <Link
-                      key={p.slug}
-                      href={`/products/${p.slug}`}
-                      className="flex flex-col p-3 rounded-xl bg-card/60 border border-border/60 hover:border-brand-cyan/50"
+                      key={link.href}
+                      href={link.href}
+                      className="px-3 py-2 text-base font-medium rounded-lg text-foreground hover:bg-muted"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      <span className="font-semibold text-sm text-foreground">
-                        {p.title}
-                      </span>
-                      <span className="text-xs text-muted-foreground mt-0.5">
-                        {p.tagline}
-                      </span>
+                      {link.name}
                     </Link>
                   ))}
                 </div>
               </div>
-            ))}
-
-            <div className="pt-4 border-t border-border/60">
-              <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
-                Navigation
-              </div>
-              <div className="flex flex-col gap-2">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="px-3 py-2 text-base font-medium rounded-lg text-foreground hover:bg-muted"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
             </div>
-          </div>
 
-          <div className="pt-6 mt-6 border-t border-border/80">
-            <Link
-              href="/contact?interest=request-demo"
-              className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan text-white font-bold text-base shadow-lg shadow-brand-blue/20"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Request a Demo
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      )}
+            <div className="pt-6 mt-6 border-t border-border/80">
+              <Link
+                href="/contact?interest=request-demo"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-brand-magenta via-brand-blue to-brand-cyan text-white font-bold text-base shadow-lg shadow-brand-blue/20"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Request a Demo
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -1,19 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Cpu } from "lucide-react";
-import {
-  getAllProducts,
-  resolveProductCategory,
-  type ProductCategory,
-} from "@/lib/content";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { getAllProducts, resolveProductCategory } from "@/lib/content";
 import { ProductCardPreview } from "@/components/products/ProductCardPreview";
-import { MexHighlight, type MexColorTone } from "@/components/brand/MexHighlight";
-
-const CATEGORY_TONE: Record<ProductCategory, MexColorTone> = {
-  "Vision AI": "magenta",
-  "Monitoring & Data": "blue",
-  Simulation: "cyan",
-};
+import { MexHighlight } from "@/components/brand/MexHighlight";
 
 export function ProductGrid() {
   const products = getAllProducts();
@@ -41,7 +31,6 @@ export function ProductGrid() {
           {products.map((product) => {
             const p = product.frontmatter;
             const category = resolveProductCategory(p);
-            const categoryTone = CATEGORY_TONE[category] ?? "cyan";
 
             return (
               <div
@@ -65,15 +54,6 @@ export function ProductGrid() {
                   </Link>
 
                   <div className="p-7 pb-0">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center">
-                        <Cpu className="w-4 h-4 text-brand-cyan" />
-                      </div>
-                      <MexHighlight tone={categoryTone} className="text-[11px] uppercase tracking-widest">
-                        {category}
-                      </MexHighlight>
-                    </div>
-
                     <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-brand-cyan transition-colors">
                       {p.title}
                     </h3>
